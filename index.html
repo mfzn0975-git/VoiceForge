@@ -1,0 +1,2805 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoiceForge — Professional Voiceover Studio</title>
+<meta name="description" content="Record, manage, and export professional voiceovers directly from your browser. No software required.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   VOICEFORGE - Design System Tokens
+   Color palette: Deep ink (#0A0A0F), Electric violet (#7C3AED),
+   Signal cyan (#06B6D4), Warm slate (#1E1E2E)
+   Signature element: Pulsing ring mic button with live waveform
+   ═══════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-base: #F8F7FF;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F0EEFF;
+  --bg-glass: rgba(255,255,255,0.72);
+  --ink-primary: #0A0A1A;
+  --ink-secondary: #4A4A6A;
+  --ink-muted: #8A8AAA;
+  --ink-inverted: #FFFFFF;
+  --violet-50: #F5F3FF;
+  --violet-100: #EDE9FE;
+  --violet-400: #A78BFA;
+  --violet-500: #8B5CF6;
+  --violet-600: #7C3AED;
+  --violet-700: #6D28D9;
+  --violet-900: #2E1065;
+  --cyan-400: #22D3EE;
+  --cyan-500: #06B6D4;
+  --cyan-600: #0891B2;
+  --green-500: #10B981;
+  --red-500: #EF4444;
+  --amber-500: #F59E0B;
+  --border-subtle: rgba(124,58,237,0.12);
+  --border-medium: rgba(124,58,237,0.25);
+  --shadow-sm: 0 1px 3px rgba(10,10,26,0.08), 0 1px 2px rgba(10,10,26,0.06);
+  --shadow-md: 0 4px 16px rgba(10,10,26,0.10), 0 2px 6px rgba(10,10,26,0.06);
+  --shadow-lg: 0 12px 40px rgba(10,10,26,0.12), 0 4px 12px rgba(10,10,26,0.08);
+  --shadow-violet: 0 8px 32px rgba(124,58,237,0.25);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --transition-fast: 150ms cubic-bezier(0.4,0,0.2,1);
+  --transition-base: 250ms cubic-bezier(0.4,0,0.2,1);
+  --transition-slow: 400ms cubic-bezier(0.4,0,0.2,1);
+}
+
+[data-theme="dark"] {
+  --bg-base: #0A0A14;
+  --bg-surface: #12121E;
+  --bg-elevated: #1A1A2E;
+  --bg-glass: rgba(18,18,30,0.80);
+  --ink-primary: #F0F0FA;
+  --ink-secondary: #A0A0C0;
+  --ink-muted: #5A5A7A;
+  --border-subtle: rgba(167,139,250,0.12);
+  --border-medium: rgba(167,139,250,0.25);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.30);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.40);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.50);
+  --shadow-violet: 0 8px 32px rgba(139,92,246,0.30);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-base);
+  color: var(--ink-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background var(--transition-slow), color var(--transition-slow);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-medium); border-radius: 3px; }
+
+/* ── Typography ── */
+h1, h2, h3, h4, h5 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); letter-spacing: -0.015em; }
+h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); letter-spacing: -0.01em; }
+
+/* ── Layout ── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 96px 0; }
+
+/* ── Navigation ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background var(--transition-slow);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px; padding: 0 24px; max-width: 1200px; margin: 0 auto;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px; text-decoration: none;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.25rem;
+  color: var(--ink-primary);
+}
+.logo-icon {
+  width: 34px; height: 34px; background: linear-gradient(135deg, var(--violet-600), var(--cyan-500));
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+}
+.logo-icon svg { width: 18px; height: 18px; fill: white; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-link {
+  padding: 6px 14px; border-radius: var(--radius-sm);
+  font-size: 0.875rem; font-weight: 500; color: var(--ink-secondary);
+  text-decoration: none; cursor: pointer; border: none; background: none;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+.nav-link:hover { color: var(--ink-primary); background: var(--bg-elevated); }
+.nav-link.active { color: var(--violet-600); }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.theme-toggle {
+  width: 36px; height: 36px; border-radius: var(--radius-sm);
+  background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition-fast); color: var(--ink-secondary);
+}
+.theme-toggle:hover { border-color: var(--border-medium); color: var(--ink-primary); }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 20px; border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--violet-600), var(--violet-500));
+  color: white; font-weight: 600; font-size: 0.875rem;
+  border: none; cursor: pointer; text-decoration: none;
+  box-shadow: var(--shadow-violet);
+  transition: all var(--transition-fast);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 36px rgba(124,58,237,0.35); }
+.btn-primary:active { transform: translateY(0); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 20px; border-radius: var(--radius-sm);
+  background: var(--bg-elevated); color: var(--ink-primary);
+  font-weight: 500; font-size: 0.875rem; border: 1px solid var(--border-subtle);
+  cursor: pointer; text-decoration: none;
+  transition: all var(--transition-fast);
+}
+.btn-secondary:hover { border-color: var(--border-medium); background: var(--bg-surface); }
+.btn-icon {
+  width: 36px; height: 36px; border-radius: var(--radius-sm);
+  background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: var(--ink-secondary); transition: all var(--transition-fast);
+}
+.btn-icon:hover { border-color: var(--border-medium); color: var(--ink-primary); }
+.btn-icon.danger:hover { border-color: rgba(239,68,68,0.4); color: var(--red-500); background: rgba(239,68,68,0.06); }
+
+/* ── Pages / Views ── */
+.page { display: none; }
+.page.active { display: block; }
+#page-landing { padding-top: 64px; }
+#page-studio, #page-library, #page-editor { padding-top: 80px; min-height: 100vh; }
+
+/* ══════════════════════════════════════
+   LANDING PAGE
+══════════════════════════════════════ */
+
+/* Hero */
+.hero {
+  position: relative; overflow: hidden;
+  padding: 120px 0 100px;
+  background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(124,58,237,0.15) 0%, transparent 60%);
+}
+[data-theme="dark"] .hero {
+  background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(124,58,237,0.20) 0%, transparent 60%);
+}
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+@media (max-width: 768px) { .hero-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border-radius: var(--radius-full);
+  background: var(--violet-50); border: 1px solid rgba(124,58,237,0.2);
+  font-size: 0.8rem; font-weight: 600; color: var(--violet-600);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 24px;
+}
+[data-theme="dark"] .hero-eyebrow { background: rgba(124,58,237,0.15); color: var(--violet-400); }
+.eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--violet-600); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+.hero-title { margin-bottom: 20px; }
+.hero-title .gradient-text {
+  background: linear-gradient(135deg, var(--violet-600) 0%, var(--cyan-500) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-subtitle { font-size: 1.1rem; color: var(--ink-secondary); margin-bottom: 40px; max-width: 480px; line-height: 1.7; }
+.hero-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hero-cta .btn-primary { padding: 13px 28px; font-size: 1rem; border-radius: var(--radius-md); }
+.hero-cta .btn-secondary { padding: 13px 28px; font-size: 1rem; border-radius: var(--radius-md); }
+
+.hero-social-proof { margin-top: 40px; display: flex; align-items: center; gap: 16px; }
+.avatar-stack { display: flex; }
+.avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid var(--bg-surface);
+  margin-left: -10px; font-size: 0.7rem; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--violet-600), var(--cyan-500)); color: white;
+}
+.avatar:first-child { margin-left: 0; }
+.social-text { font-size: 0.85rem; color: var(--ink-secondary); }
+.social-text strong { color: var(--ink-primary); }
+
+/* Hero Visual */
+.hero-visual { position: relative; }
+.studio-mockup {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  padding: 28px;
+}
+.mockup-header {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 24px;
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.red { background: #FF5F57; }
+.dot.amber { background: #FEBC2E; }
+.dot.green { background: #28C840; }
+.mockup-mic-area {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 24px 0; gap: 20px;
+}
+.mic-ring-outer {
+  width: 100px; height: 100px; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(6,182,212,0.15));
+  border: 2px solid var(--border-medium);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; animation: ring-pulse 3s ease-in-out infinite;
+}
+@keyframes ring-pulse {
+  0%,100%{box-shadow:0 0 0 0 rgba(124,58,237,0.2)}
+  50%{box-shadow:0 0 0 16px rgba(124,58,237,0.0)}
+}
+.mic-ring-inner {
+  width: 68px; height: 68px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet-600), var(--violet-500));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-violet);
+}
+.mic-ring-inner svg { width: 28px; height: 28px; fill: white; }
+.mockup-waveform { width: 100%; height: 48px; position: relative; overflow: hidden; }
+.mockup-waveform canvas { width: 100%; height: 100%; }
+.mockup-timer {
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;
+  color: var(--violet-600); letter-spacing: 0.05em;
+}
+.mockup-controls { display: flex; gap: 10px; }
+.mockup-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.mockup-btn svg { width: 14px; height: 14px; fill: var(--ink-secondary); }
+.mockup-recordings {
+  border-top: 1px solid var(--border-subtle); padding-top: 20px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.mockup-rec-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: var(--radius-md);
+  background: var(--bg-elevated); cursor: pointer;
+  transition: background var(--transition-fast);
+}
+.mockup-rec-item:hover { background: var(--violet-50); }
+[data-theme="dark"] .mockup-rec-item:hover { background: rgba(124,58,237,0.1); }
+.rec-icon {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: linear-gradient(135deg, var(--violet-600), var(--violet-500));
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.rec-icon svg { width: 12px; height: 12px; fill: white; }
+.rec-info { flex: 1; min-width: 0; }
+.rec-name { font-size: 0.8rem; font-weight: 500; color: var(--ink-primary); truncate: true; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rec-meta { font-size: 0.7rem; color: var(--ink-muted); }
+.rec-duration { font-size: 0.75rem; font-weight: 600; color: var(--violet-600); white-space: nowrap; }
+
+/* Floating badge */
+.float-badge {
+  position: absolute; background: var(--bg-surface);
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+  padding: 10px 14px; box-shadow: var(--shadow-md);
+  font-size: 0.78rem; font-weight: 500;
+}
+.float-badge-1 { top: -16px; right: -16px; color: var(--green-500); display: flex; align-items: center; gap: 6px; }
+.float-badge-2 { bottom: 24px; left: -20px; color: var(--ink-secondary); display: flex; align-items: center; gap: 6px; }
+
+/* Features */
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.feature-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  transition: all var(--transition-base);
+  position: relative; overflow: hidden;
+}
+.feature-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--violet-600), var(--cyan-500));
+  opacity: 0; transition: opacity var(--transition-base);
+}
+.feature-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-medium); }
+.feature-card:hover::before { opacity: 1; }
+.feature-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+}
+.feature-icon svg { width: 22px; height: 22px; }
+.feature-icon.violet { background: var(--violet-100); } .feature-icon.violet svg { fill: var(--violet-600); }
+.feature-icon.cyan { background: rgba(6,182,212,0.12); } .feature-icon.cyan svg { fill: var(--cyan-500); }
+.feature-icon.green { background: rgba(16,185,129,0.12); } .feature-icon.green svg { fill: var(--green-500); }
+.feature-icon.amber { background: rgba(245,158,11,0.12); } .feature-icon.amber svg { fill: var(--amber-500); }
+[data-theme="dark"] .feature-icon.violet { background: rgba(124,58,237,0.18); }
+[data-theme="dark"] .feature-icon.cyan { background: rgba(6,182,212,0.15); }
+.feature-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+.feature-desc { font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.65; }
+
+.section-eyebrow {
+  display: inline-block; font-size: 0.78rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--violet-600);
+  margin-bottom: 12px;
+}
+[data-theme="dark"] .section-eyebrow { color: var(--violet-400); }
+.section-title { margin-bottom: 16px; }
+.section-subtitle { font-size: 1.05rem; color: var(--ink-secondary); max-width: 560px; line-height: 1.7; }
+
+/* Testimonials */
+.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.testimonial-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  transition: all var(--transition-base);
+}
+.testimonial-card:hover { box-shadow: var(--shadow-md); }
+.stars { display: flex; gap: 3px; margin-bottom: 14px; }
+.star { color: var(--amber-500); font-size: 1rem; }
+.testimonial-quote { font-size: 0.92rem; color: var(--ink-secondary); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet-600), var(--cyan-500));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.8rem; color: white;
+}
+.author-name { font-weight: 600; font-size: 0.88rem; }
+.author-role { font-size: 0.78rem; color: var(--ink-muted); }
+
+/* Pricing */
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.pricing-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  position: relative;
+  transition: all var(--transition-base);
+}
+.pricing-card.featured {
+  border-color: var(--violet-600);
+  background: linear-gradient(135deg, rgba(124,58,237,0.05), rgba(6,182,212,0.05));
+  box-shadow: 0 0 0 1px var(--violet-600), var(--shadow-violet);
+}
+.featured-badge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  padding: 4px 16px; border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--violet-600), var(--cyan-500));
+  font-size: 0.75rem; font-weight: 600; color: white; white-space: nowrap;
+}
+.plan-name { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 8px; }
+.plan-price { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--ink-primary); line-height: 1; margin-bottom: 4px; }
+.plan-price span { font-size: 1rem; font-weight: 400; color: var(--ink-muted); }
+.plan-desc { font-size: 0.85rem; color: var(--ink-secondary); margin-bottom: 24px; }
+.plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.plan-features li {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.88rem; color: var(--ink-secondary);
+}
+.check-icon { width: 18px; height: 18px; border-radius: 50%; background: rgba(16,185,129,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.check-icon svg { width: 10px; height: 10px; fill: var(--green-500); }
+.plan-cta { width: 100%; text-align: center; justify-content: center; }
+
+/* FAQ */
+.faq-list { display: flex; flex-direction: column; gap: 0; max-width: 720px; }
+.faq-item {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0;
+  overflow: hidden;
+}
+.faq-question {
+  width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+  padding: 20px 0; display: flex; justify-content: space-between; align-items: center;
+  font-size: 1rem; font-weight: 500; color: var(--ink-primary); gap: 16px;
+  transition: color var(--transition-fast);
+}
+.faq-question:hover { color: var(--violet-600); }
+.faq-chevron { transition: transform var(--transition-base); color: var(--ink-muted); flex-shrink: 0; }
+.faq-item.open .faq-chevron { transform: rotate(180deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height var(--transition-slow), padding var(--transition-slow); }
+.faq-item.open .faq-answer { max-height: 200px; padding-bottom: 20px; }
+.faq-answer p { font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.7; }
+
+/* CTA Banner */
+.cta-banner {
+  background: linear-gradient(135deg, var(--violet-700), var(--violet-600) 40%, var(--cyan-600));
+  border-radius: var(--radius-xl);
+  padding: 64px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(255,255,255,0.08), transparent);
+}
+.cta-banner h2 { color: white; position: relative; }
+.cta-banner p { color: rgba(255,255,255,0.8); margin: 16px 0 32px; position: relative; }
+.cta-banner .btn-white {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px; border-radius: var(--radius-md);
+  background: white; color: var(--violet-700); font-weight: 700; font-size: 1rem;
+  border: none; cursor: pointer; position: relative;
+  transition: all var(--transition-fast); box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+.cta-banner .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 48px 0; margin-top: 0;
+}
+.footer-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-brand { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--ink-primary); }
+.footer-links { display: flex; gap: 24px; }
+.footer-link { font-size: 0.85rem; color: var(--ink-muted); text-decoration: none; transition: color var(--transition-fast); }
+.footer-link:hover { color: var(--ink-primary); }
+.footer-copy { font-size: 0.8rem; color: var(--ink-muted); }
+
+/* ══════════════════════════════════════
+   RECORDING STUDIO PAGE
+══════════════════════════════════════ */
+.studio-layout { display: grid; grid-template-columns: 1fr 340px; gap: 24px; max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; }
+@media (max-width: 900px) { .studio-layout { grid-template-columns: 1fr; } }
+
+.studio-main {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+}
+
+.studio-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; flex-wrap: wrap; gap: 16px; }
+.studio-title { font-size: 1.4rem; font-weight: 700; }
+.studio-status { display: flex; align-items: center; gap: 8px; }
+.status-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--ink-muted);
+  transition: background var(--transition-base);
+}
+.status-dot.recording { background: var(--red-500); animation: blink 1s ease-in-out infinite; }
+.status-dot.paused { background: var(--amber-500); }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.status-label { font-size: 0.82rem; font-weight: 500; color: var(--ink-muted); }
+
+/* Mic button — the signature element */
+.mic-center {
+  display: flex; flex-direction: column; align-items: center; gap: 32px;
+  padding: 20px 0 32px;
+}
+
+.mic-wrapper { position: relative; display: flex; align-items: center; justify-content: center; }
+.mic-ring-3 {
+  position: absolute;
+  width: 200px; height: 200px; border-radius: 50%;
+  border: 1px solid rgba(124,58,237,0.12);
+  animation: expand 3s ease-out infinite;
+}
+.mic-ring-2 {
+  position: absolute;
+  width: 160px; height: 160px; border-radius: 50%;
+  border: 1px solid rgba(124,58,237,0.18);
+  animation: expand 3s ease-out 0.5s infinite;
+}
+@keyframes expand { from{opacity:1;transform:scale(0.85)} to{opacity:0;transform:scale(1)} }
+.mic-button-outer {
+  width: 140px; height: 140px; border-radius: 50%; position: relative;
+  background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(6,182,212,0.12));
+  border: 2px solid var(--border-medium);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all var(--transition-base);
+}
+.mic-button-outer:hover { border-color: var(--violet-600); box-shadow: 0 0 0 8px rgba(124,58,237,0.08); }
+.mic-button-inner {
+  width: 100px; height: 100px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet-600), var(--violet-500));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-violet);
+  transition: all var(--transition-base);
+}
+.mic-button-inner:hover { transform: scale(1.04); }
+.mic-button-inner.recording { background: linear-gradient(135deg, var(--red-500), #DC2626); box-shadow: 0 8px 32px rgba(239,68,68,0.35); }
+.mic-button-inner.paused { background: linear-gradient(135deg, var(--amber-500), #D97706); box-shadow: 0 8px 32px rgba(245,158,11,0.35); }
+.mic-button-inner svg { width: 40px; height: 40px; fill: white; }
+
+.timer-display {
+  font-family: var(--font-display); font-size: 3rem; font-weight: 700;
+  color: var(--ink-primary); letter-spacing: 0.06em; line-height: 1;
+}
+.timer-display span { color: var(--ink-muted); }
+
+/* Waveform */
+.waveform-container {
+  width: 100%; border-radius: var(--radius-lg);
+  background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+  padding: 16px; position: relative; overflow: hidden;
+}
+.waveform-canvas { width: 100%; height: 80px; display: block; }
+.waveform-label { font-size: 0.72rem; color: var(--ink-muted); margin-top: 8px; text-align: center; }
+
+/* Controls */
+.controls-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.ctrl-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle); background: var(--bg-elevated);
+  color: var(--ink-secondary); font-weight: 500; font-size: 0.875rem;
+  cursor: pointer; transition: all var(--transition-fast);
+}
+.ctrl-btn:hover:not(:disabled) { border-color: var(--border-medium); color: var(--ink-primary); }
+.ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.ctrl-btn svg { width: 16px; height: 16px; fill: currentColor; }
+.ctrl-btn.primary { background: linear-gradient(135deg, var(--violet-600), var(--violet-500)); border-color: transparent; color: white; box-shadow: var(--shadow-violet); }
+.ctrl-btn.danger { border-color: rgba(239,68,68,0.3); color: var(--red-500); background: rgba(239,68,68,0.06); }
+.ctrl-btn.danger:hover { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.5); }
+
+/* Level meters */
+.meters-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.meter-group { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px 16px; }
+.meter-label { font-size: 0.75rem; font-weight: 500; color: var(--ink-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+.meter-bar { height: 6px; border-radius: 3px; background: var(--border-subtle); overflow: hidden; margin-bottom: 4px; }
+.meter-fill { height: 100%; border-radius: 3px; width: 0%; transition: width 0.1s linear; }
+.meter-fill.audio { background: linear-gradient(90deg, var(--green-500) 0%, var(--amber-500) 70%, var(--red-500) 100%); }
+.meter-fill.noise { background: linear-gradient(90deg, var(--cyan-500), var(--violet-500)); }
+.meter-value { font-size: 0.78rem; font-weight: 600; color: var(--ink-secondary); }
+
+/* Quality settings */
+.quality-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.quality-option { display: none; }
+.quality-label {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 12px 8px; border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-subtle); cursor: pointer;
+  background: var(--bg-elevated); transition: all var(--transition-fast);
+  text-align: center;
+}
+.quality-option:checked + .quality-label {
+  border-color: var(--violet-600);
+  background: rgba(124,58,237,0.08);
+  color: var(--violet-600);
+}
+.quality-name { font-size: 0.82rem; font-weight: 600; }
+.quality-detail { font-size: 0.7rem; color: var(--ink-muted); }
+
+/* Sidebar */
+.studio-sidebar { display: flex; flex-direction: column; gap: 16px; }
+.sidebar-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+.sidebar-card-title { font-size: 0.85rem; font-weight: 600; color: var(--ink-secondary); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.recent-list { display: flex; flex-direction: column; gap: 6px; }
+.recent-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: var(--radius-sm);
+  cursor: pointer; transition: background var(--transition-fast);
+}
+.recent-item:hover { background: var(--bg-elevated); }
+.rec-play-icon {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--violet-600), var(--violet-500));
+  display: flex; align-items: center; justify-content: center;
+}
+.rec-play-icon svg { width: 10px; height: 10px; fill: white; margin-left: 1px; }
+.rec-item-name { font-size: 0.82rem; font-weight: 500; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rec-item-dur { font-size: 0.75rem; color: var(--ink-muted); white-space: nowrap; }
+
+/* Keyboard shortcuts */
+.shortcuts { display: flex; flex-direction: column; gap: 8px; }
+.shortcut-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+.shortcut-desc { color: var(--ink-secondary); }
+.shortcut-keys { display: flex; gap: 4px; }
+.key {
+  padding: 2px 8px; border-radius: 4px;
+  background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+  font-size: 0.72rem; font-weight: 600; font-family: var(--font-body); color: var(--ink-secondary);
+}
+
+/* Playback bar */
+.playback-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 500;
+  background: var(--bg-glass); backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border-subtle);
+  padding: 12px 24px;
+  transform: translateY(100%); transition: transform var(--transition-base);
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.playback-bar.visible { transform: translateY(0); }
+.pb-info { flex: 1; min-width: 120px; }
+.pb-title { font-size: 0.88rem; font-weight: 600; }
+.pb-meta { font-size: 0.75rem; color: var(--ink-muted); }
+.pb-controls { display: flex; align-items: center; gap: 8px; }
+.pb-play {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet-600), var(--violet-500));
+  border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.pb-play svg { width: 14px; height: 14px; fill: white; margin-left: 1px; }
+.pb-progress { flex: 1; min-width: 160px; display: flex; align-items: center; gap: 10px; }
+.pb-time { font-size: 0.75rem; color: var(--ink-muted); white-space: nowrap; font-family: monospace; }
+.progress-track { flex: 1; height: 4px; border-radius: 2px; background: var(--border-subtle); cursor: pointer; position: relative; }
+.progress-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--violet-600), var(--cyan-500)); width: 0%; }
+.pb-volume { display: flex; align-items: center; gap: 8px; }
+.pb-volume input[type=range] { width: 80px; accent-color: var(--violet-600); }
+
+/* ══════════════════════════════════════
+   VOICE LIBRARY PAGE
+══════════════════════════════════════ */
+.library-layout { max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; }
+
+.library-toolbar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+.search-box {
+  display: flex; align-items: center; gap: 8px;
+  flex: 1; min-width: 180px;
+  background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm); padding: 8px 12px;
+  transition: border-color var(--transition-fast);
+}
+.search-box:focus-within { border-color: var(--violet-600); }
+.search-box svg { width: 15px; height: 15px; fill: var(--ink-muted); flex-shrink: 0; }
+.search-box input { flex: 1; background: none; border: none; outline: none; font-size: 0.875rem; color: var(--ink-primary); }
+.search-box input::placeholder { color: var(--ink-muted); }
+
+.sort-select {
+  padding: 8px 12px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle); background: var(--bg-elevated);
+  color: var(--ink-secondary); font-size: 0.875rem; cursor: pointer; outline: none;
+  transition: border-color var(--transition-fast);
+}
+.sort-select:focus { border-color: var(--violet-600); }
+
+.view-toggle { display: flex; background: var(--bg-elevated); border-radius: var(--radius-sm); padding: 3px; border: 1px solid var(--border-subtle); }
+.view-btn {
+  padding: 5px 10px; border-radius: 5px; background: none; border: none;
+  cursor: pointer; color: var(--ink-muted); transition: all var(--transition-fast);
+}
+.view-btn.active { background: var(--bg-surface); color: var(--violet-600); box-shadow: var(--shadow-sm); }
+.view-btn svg { width: 15px; height: 15px; fill: currentColor; display: block; }
+
+.upload-btn { display: flex; align-items: center; gap: 8px; }
+
+/* Recording Grid */
+.recordings-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
+}
+.recordings-list { display: flex; flex-direction: column; gap: 8px; }
+
+.rec-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px; cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+}
+.rec-card:hover { border-color: var(--border-medium); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.rec-card.favorite .rec-card-fav { color: var(--amber-500); }
+.rec-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.rec-card-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(6,182,212,0.1));
+  border: 1px solid var(--border-subtle);
+  display: flex; align-items: center; justify-content: center;
+}
+.rec-card-icon svg { width: 22px; height: 22px; fill: var(--violet-600); }
+.rec-card-actions { display: flex; gap: 4px; }
+.rec-card-fav { color: var(--ink-muted); transition: color var(--transition-fast); cursor: pointer; }
+.rec-card-fav:hover { color: var(--amber-500); }
+
+.rec-card-name { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rec-card-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+.rec-meta-item { font-size: 0.75rem; color: var(--ink-muted); display: flex; align-items: center; gap: 4px; }
+.rec-meta-item svg { width: 11px; height: 11px; fill: currentColor; }
+
+.rec-mini-wave { width: 100%; height: 28px; margin: 12px 0; opacity: 0.6; }
+
+.rec-card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+.rec-card-dur { font-family: monospace; font-size: 0.8rem; font-weight: 600; color: var(--violet-600); }
+.rec-card-btns { display: flex; gap: 6px; }
+.rc-btn {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: none; border: 1px solid var(--border-subtle);
+  cursor: pointer; color: var(--ink-muted); display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition-fast);
+}
+.rc-btn:hover { background: var(--bg-elevated); color: var(--ink-primary); border-color: var(--border-medium); }
+.rc-btn.del:hover { background: rgba(239,68,68,0.08); color: var(--red-500); border-color: rgba(239,68,68,0.3); }
+.rc-btn svg { width: 12px; height: 12px; fill: currentColor; }
+
+/* List view row */
+.rec-row {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer; transition: all var(--transition-fast);
+}
+.rec-row:hover { border-color: var(--border-medium); background: var(--bg-elevated); }
+.rec-row-play {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--violet-600), var(--violet-500));
+  display: flex; align-items: center; justify-content: center; border: none; cursor: pointer;
+}
+.rec-row-play svg { width: 12px; height: 12px; fill: white; margin-left: 1px; }
+.rec-row-info { flex: 1; min-width: 0; }
+.rec-row-name { font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rec-row-meta { font-size: 0.75rem; color: var(--ink-muted); margin-top: 2px; }
+.rec-row-dur { font-family: monospace; font-size: 0.85rem; font-weight: 600; color: var(--violet-600); white-space: nowrap; }
+.rec-row-size { font-size: 0.78rem; color: var(--ink-muted); white-space: nowrap; min-width: 52px; text-align: right; }
+.rec-row-actions { display: flex; gap: 4px; }
+
+/* Empty state */
+.empty-state {
+  text-align: center; padding: 80px 24px;
+}
+.empty-icon { margin: 0 auto 20px; width: 64px; height: 64px; border-radius: 16px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; }
+.empty-icon svg { width: 28px; height: 28px; fill: var(--ink-muted); }
+.empty-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
+.empty-desc { font-size: 0.9rem; color: var(--ink-secondary); margin-bottom: 24px; }
+
+/* ══════════════════════════════════════
+   AUDIO EDITOR PAGE
+══════════════════════════════════════ */
+.editor-layout { max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; }
+
+.editor-toolbar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px 20px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.editor-title { font-size: 0.95rem; font-weight: 600; margin-right: auto; }
+.toolbar-sep { width: 1px; height: 24px; background: var(--border-subtle); }
+
+.editor-main {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.editor-waveform-area {
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.editor-time-ruler {
+  display: flex; justify-content: space-between;
+  font-size: 0.68rem; color: var(--ink-muted); font-family: monospace;
+  margin-bottom: 8px;
+}
+.editor-canvas-wrap {
+  position: relative; border-radius: var(--radius-md); overflow: hidden;
+  background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+}
+#editorCanvas { display: block; width: 100%; height: 120px; cursor: crosshair; }
+.selection-overlay {
+  position: absolute; top: 0; bottom: 0; pointer-events: none;
+  background: rgba(124,58,237,0.15); border-left: 2px solid var(--violet-600); border-right: 2px solid var(--violet-600);
+  display: none;
+}
+.playhead {
+  position: absolute; top: 0; bottom: 0; width: 2px;
+  background: var(--cyan-500); pointer-events: none; left: 0;
+}
+
+.editor-controls {
+  padding: 20px 28px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.editor-panels {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+}
+@media (max-width: 640px) { .editor-panels { grid-template-columns: 1fr; } }
+
+.editor-panel {
+  padding: 24px 28px;
+  border-right: 1px solid var(--border-subtle);
+}
+.editor-panel:last-child { border-right: none; }
+.panel-title { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-muted); margin-bottom: 16px; }
+
+.slider-group { display: flex; flex-direction: column; gap: 14px; }
+.slider-row { display: flex; align-items: center; gap: 12px; }
+.slider-label { font-size: 0.82rem; color: var(--ink-secondary); min-width: 70px; }
+.slider-track { flex: 1; }
+.slider-track input[type=range] { width: 100%; accent-color: var(--violet-600); }
+.slider-val { font-size: 0.78rem; font-weight: 600; color: var(--violet-600); min-width: 36px; text-align: right; }
+
+.trim-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.trim-field label { font-size: 0.75rem; color: var(--ink-muted); display: block; margin-bottom: 4px; }
+.trim-field input {
+  width: 100%; padding: 8px 10px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle); background: var(--bg-elevated);
+  color: var(--ink-primary); font-size: 0.85rem; outline: none;
+  transition: border-color var(--transition-fast);
+}
+.trim-field input:focus { border-color: var(--violet-600); }
+
+/* ══════════════════════════════════════
+   MODAL
+══════════════════════════════════════ */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(10,10,26,0.6); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  opacity: 0; pointer-events: none; transition: opacity var(--transition-base);
+}
+.modal-backdrop.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg); padding: 32px;
+  width: 100%; max-width: 440px;
+  transform: scale(0.95) translateY(8px);
+  transition: transform var(--transition-base);
+}
+.modal-backdrop.open .modal { transform: scale(1) translateY(0); }
+.modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.modal-title { font-size: 1.2rem; font-weight: 700; }
+.modal-close { background: none; border: none; cursor: pointer; color: var(--ink-muted); padding: 4px; border-radius: 6px; transition: color var(--transition-fast); }
+.modal-close:hover { color: var(--ink-primary); }
+.modal-close svg { width: 20px; height: 20px; fill: currentColor; display: block; }
+.modal-input {
+  width: 100%; padding: 11px 14px; border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle); background: var(--bg-elevated);
+  color: var(--ink-primary); font-size: 0.95rem; outline: none;
+  transition: border-color var(--transition-fast); margin-bottom: 20px;
+}
+.modal-input:focus { border-color: var(--violet-600); }
+.modal-footer { display: flex; justify-content: flex-end; gap: 10px; }
+
+/* ══════════════════════════════════════
+   TOAST
+══════════════════════════════════════ */
+.toast-container {
+  position: fixed; bottom: 24px; right: 24px; z-index: 3000;
+  display: flex; flex-direction: column; gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--ink-primary); color: var(--bg-surface);
+  padding: 12px 18px; border-radius: var(--radius-md);
+  font-size: 0.875rem; font-weight: 500;
+  box-shadow: var(--shadow-lg); pointer-events: all;
+  display: flex; align-items: center; gap: 10px;
+  animation: slide-in 0.3s ease-out;
+  max-width: 320px;
+}
+.toast.success { border-left: 3px solid var(--green-500); }
+.toast.error { border-left: 3px solid var(--red-500); }
+.toast.info { border-left: 3px solid var(--violet-600); }
+@keyframes slide-in { from{transform:translateX(110%);opacity:0} to{transform:translateX(0);opacity:1} }
+
+/* ══════════════════════════════════════
+   DRAG & DROP UPLOAD ZONE
+══════════════════════════════════════ */
+.upload-zone {
+  border: 2px dashed var(--border-medium);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  text-align: center;
+  cursor: pointer; transition: all var(--transition-base);
+  background: var(--bg-elevated);
+  margin-bottom: 24px; display: none;
+}
+.upload-zone.visible { display: block; }
+.upload-zone.drag-over { border-color: var(--violet-600); background: rgba(124,58,237,0.05); }
+.upload-zone svg { width: 40px; height: 40px; fill: var(--ink-muted); margin: 0 auto 12px; display: block; }
+.upload-zone p { font-size: 0.9rem; color: var(--ink-secondary); }
+.upload-zone strong { color: var(--violet-600); }
+
+/* ══════════════════════════════════════
+   MOBILE MENU
+══════════════════════════════════════ */
+.mobile-menu-btn { display: none; }
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: flex; }
+  .hero { padding: 80px 0 60px; }
+  .cta-banner { padding: 40px 24px; }
+  .studio-main { padding: 24px; }
+  .timer-display { font-size: 2.2rem; }
+  .library-toolbar { flex-direction: column; align-items: stretch; }
+  .search-box { min-width: 0; }
+}
+
+/* ══════════════════════════════════════
+   UTILITY
+══════════════════════════════════════ */
+.text-center { text-align: center; }
+.mb-4 { margin-bottom: 16px; }
+.mb-6 { margin-bottom: 24px; }
+.mb-8 { margin-bottom: 32px; }
+.mb-12 { margin-bottom: 48px; }
+.hidden { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Focus visible */
+:focus-visible { outline: 2px solid var(--violet-600); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════ -->
+<nav role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="showPage('landing')">
+      <div class="logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2C10.34 2 9 3.34 9 5v7c0 1.66 1.34 3 3 3s3-1.34 3-3V5c0-1.66-1.34-3-3-3zm-1 13.93c-3.39-.49-6-3.39-6-6.93H3c0 3.92 2.67 7.25 6.5 7.87V21h5v-4.13C18.33 16.25 21 12.92 21 9h-2c0 3.54-2.61 6.44-6 6.93V15.93z"/></svg>
+      </div>
+      VoiceForge
+    </a>
+    <div class="nav-links" role="list">
+      <button class="nav-link active" onclick="showPage('landing')" role="listitem">Home</button>
+      <button class="nav-link" onclick="showPage('studio')" role="listitem">Studio</button>
+      <button class="nav-link" onclick="showPage('library')" role="listitem">Library</button>
+      <button class="nav-link" onclick="showPage('editor')" role="listitem">Editor</button>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+        </svg>
+      </button>
+      <button class="btn-primary" onclick="showPage('studio')">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="white"><path d="M12 2C10.34 2 9 3.34 9 5v7c0 1.66 1.34 3 3 3s3-1.34 3-3V5c0-1.66-1.34-3-3-3z"/><path d="M17 12c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-2.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+        Start Recording
+      </button>
+      <button class="mobile-menu-btn btn-icon" onclick="toggleMobileMenu()" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile nav menu -->
+<div id="mobileMenu" class="hidden" style="position:fixed;top:64px;left:0;right:0;z-index:999;background:var(--bg-glass);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-subtle);padding:16px 24px;display:flex;flex-direction:column;gap:4px;">
+  <button class="nav-link" onclick="showPage('landing');closeMobileMenu()">Home</button>
+  <button class="nav-link" onclick="showPage('studio');closeMobileMenu()">Studio</button>
+  <button class="nav-link" onclick="showPage('library');closeMobileMenu()">Library</button>
+  <button class="nav-link" onclick="showPage('editor');closeMobileMenu()">Editor</button>
+</div>
+
+<!-- ════════════════════════════════════
+     LANDING PAGE
+════════════════════════════════════ -->
+<main>
+<div id="page-landing" class="page active">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Now in Open Beta
+          </div>
+          <h1 id="hero-heading" class="hero-title">
+            Record Professional<br>
+            <span class="gradient-text">Voiceovers</span> with<br>
+            Your Own Voice
+          </h1>
+          <p class="hero-subtitle">
+            Studio-quality audio recording, editing, and export — all from your browser.
+            No plugins, no installs, no compromises.
+          </p>
+          <div class="hero-cta">
+            <button class="btn-primary" onclick="showPage('studio')">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M12 2C10.34 2 9 3.34 9 5v7c0 1.66 1.34 3 3 3s3-1.34 3-3V5c0-1.66-1.34-3-3-3z"/><path d="M17 12c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-2.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+              Start Recording — Free
+            </button>
+            <button class="btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+              See how it works
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+            </button>
+          </div>
+          <div class="hero-social-proof">
+            <div class="avatar-stack" aria-label="Recent users">
+              <div class="avatar">JM</div><div class="avatar">SR</div>
+              <div class="avatar">AL</div><div class="avatar">TK</div>
+            </div>
+            <p class="social-text"><strong>4,200+</strong> creators already recording</p>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="studio-mockup" role="img" aria-label="VoiceForge studio preview">
+            <div class="mockup-header" aria-hidden="true">
+              <div class="dot red"></div><div class="dot amber"></div><div class="dot green"></div>
+              <span style="font-size:0.78rem;color:var(--ink-muted);margin-left:8px;font-weight:500;">VoiceForge Studio</span>
+            </div>
+            <div class="mockup-mic-area" aria-hidden="true">
+              <div class="mic-ring-outer">
+                <div class="mic-ring-inner">
+                  <svg viewBox="0 0 24 24"><path d="M12 2C10.34 2 9 3.34 9 5v7c0 1.66 1.34 3 3 3s3-1.34 3-3V5c0-1.66-1.34-3-3-3z"/><path d="M17 12c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-2.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                </div>
+              </div>
+              <div class="mockup-waveform">
+                <canvas id="heroWaveCanvas"></canvas>
+              </div>
+              <div class="mockup-timer">00:32</div>
+              <div class="mockup-controls">
+                <div class="mockup-btn"><svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></div>
+                <div class="mockup-btn" style="background:linear-gradient(135deg,var(--violet-600),var(--violet-500));"><svg viewBox="0 0 24 24" style="fill:white"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></div>
+                <div class="mockup-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+              </div>
+            </div>
+            <div class="mockup-recordings" aria-hidden="true">
+              <div class="mockup-rec-item"><div class="rec-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="rec-info"><div class="rec-name">Intro Narration v3</div><div class="rec-meta">WAV · 48kHz · 0.8 MB</div></div><div class="rec-duration">0:32</div></div>
+              <div class="mockup-rec-item"><div class="rec-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="rec-info"><div class="rec-name">Product Demo Script</div><div class="rec-meta">WAV · 48kHz · 2.1 MB</div></div><div class="rec-duration">1:24</div></div>
+              <div class="mockup-rec-item"><div class="rec-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="rec-info"><div class="rec-name">Podcast Intro</div><div class="rec-meta">MP3 · 320kbps · 1.4 MB</div></div><div class="rec-duration">0:58</div></div>
+            </div>
+          </div>
+          <div class="float-badge float-badge-1" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            Studio Quality
+          </div>
+          <div class="float-badge float-badge-2" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            Secure & Private
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features" aria-labelledby="features-heading">
+    <div class="container">
+      <div class="text-center mb-12">
+        <span class="section-eyebrow">Features</span>
+        <h2 id="features-heading" class="section-title">Everything you need to create</h2>
+        <p class="section-subtitle" style="margin:0 auto;">
+          From first take to final export, VoiceForge gives you professional tools without the professional complexity.
+        </p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon violet" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2C10.34 2 9 3.34 9 5v7c0 1.66 1.34 3 3 3s3-1.34 3-3V5c0-1.66-1.34-3-3-3z"/><path d="M17 12c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-2.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+          </div>
+          <h3 class="feature-title">High-Fidelity Recording</h3>
+          <p class="feature-desc">Capture audio up to 48kHz with the Web Audio API. See your input levels in real time and avoid clipping before it happens.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon cyan" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+          </div>
+          <h3 class="feature-title">Live Waveform Visualization</h3>
+          <p class="feature-desc">Watch your voice rendered as a waveform in real time. Instantly see loud sections, silences, and audio dynamics as you speak.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon green" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          </div>
+          <h3 class="feature-title">Export in WAV and MP3</h3>
+          <p class="feature-desc">Download recordings in studio-quality WAV or compressed MP3 — or export your whole library as a ZIP file in one click.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>
+          </div>
+          <h3 class="feature-title">Personal Voice Library</h3>
+          <p class="feature-desc">All recordings stored locally with IndexedDB — instant search, sort by date or duration, rename, favorite, and delete with ease.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon violet" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-1 14H5c-.55 0-1-.45-1-1V7c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v10c0 .55-.45 1-1 1z"/><path d="M9 9H7v6h2V9zm4 0h-2v6h2V9zm4 0h-2v6h2V9z"/></svg>
+          </div>
+          <h3 class="feature-title">Non-Destructive Editing</h3>
+          <p class="feature-desc">Trim, cut, and adjust volume with an interactive waveform editor. Full undo/redo support — your original is never overwritten.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon cyan" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+          </div>
+          <h3 class="feature-title">Drag-and-Drop Upload</h3>
+          <p class="feature-desc">Already have audio files? Drop any WAV, MP3, OGG, or M4A file directly onto the library. Instant import, no size limits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" style="background:var(--bg-elevated);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);" aria-labelledby="testimonials-heading">
+    <div class="container">
+      <div class="text-center mb-12">
+        <span class="section-eyebrow">Testimonials</span>
+        <h2 id="testimonials-heading" class="section-title">Creators trust VoiceForge</h2>
+      </div>
+      <div class="testimonials-grid">
+        <article class="testimonial-card">
+          <div class="stars" aria-label="5 stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <blockquote class="testimonial-quote">"I've tried every browser-based recording tool out there. VoiceForge is the first one that actually sounds professional. The waveform editor alone saves me 20 minutes per project."</blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar" aria-hidden="true">SM</div>
+            <div><p class="author-name">Sarah M.</p><p class="author-role">Podcast Producer, NYC</p></div>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <div class="stars" aria-label="5 stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <blockquote class="testimonial-quote">"I use VoiceForge for all my YouTube tutorials now. The quality settings are exactly what I needed — one click for 'studio quality' and it just works."</blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar" aria-hidden="true">JR</div>
+            <div><p class="author-name">James R.</p><p class="author-role">Content Creator & Developer</p></div>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <div class="stars" aria-label="5 stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <blockquote class="testimonial-quote">"As a voice actor, I was skeptical of browser-based tools. But the WAV export quality is genuinely impressive, and the library organization is better than my desktop app."</blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar" aria-hidden="true">AL</div>
+            <div><p class="author-name">Amara L.</p><p class="author-role">Voice Actor & Narrator</p></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section" aria-labelledby="pricing-heading">
+    <div class="container">
+      <div class="text-center mb-12">
+        <span class="section-eyebrow">Pricing</span>
+        <h2 id="pricing-heading" class="section-title">Simple, transparent pricing</h2>
+        <p class="section-subtitle" style="margin:0 auto;">Start free. Upgrade when you need more.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <p class="plan-name">Free</p>
+          <p class="plan-price">$0<span>/month</span></p>
+          <p class="plan-desc">Perfect for getting started and casual projects.</p>
+          <ul class="plan-features" aria-label="Free plan features">
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>Unlimited recordings</li>
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>WAV & MP3 export</li>
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>Basic waveform editing</li>
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>Local storage (IndexedDB)</li>
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>Standard quality (44.1kHz)</li>
+          </ul>
+          <button class="btn-secondary plan-cta" onclick="showPage('studio')">Get started free</button>
+        </div>
+        <div class="pricing-card featured" aria-label="Most popular plan">
+          <div class="featured-badge" aria-hidden="true">Most Popular</div>
+          <p class="plan-name">Pro</p>
+          <p class="plan-price">$12<span>/month</span></p>
+          <p class="plan-desc">For creators who record regularly and need more control.</p>
+          <ul class="plan-features" aria-label="Pro plan features">
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>Everything in Free</li>
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>Studio quality (48kHz / 32-bit)</li>
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>Full audio editor with fade-in/out</li>
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>Batch ZIP export</li>
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>Cloud backup (10 GB)</li>
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>Noise reduction</li>
+          </ul>
+          <button class="btn-primary plan-cta" onclick="showPage('studio')">Start Pro trial — 14 days free</button>
+        </div>
+        <div class="pricing-card">
+          <p class="plan-name">Studio</p>
+          <p class="plan-price">$38<span>/month</span></p>
+          <p class="plan-desc">For professional voice actors and production teams.</p>
+          <ul class="plan-features" aria-label="Studio plan features">
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>Everything in Pro</li>
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>Team collaboration (5 seats)</li>
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>AI voice enhancement</li>
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>API access</li>
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>Unlimited cloud storage</li>
+            <li><div class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>Priority support</li>
+          </ul>
+          <button class="btn-secondary plan-cta" onclick="showPage('studio')">Contact sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" style="background:var(--bg-elevated);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="mb-12">
+        <span class="section-eyebrow">FAQ</span>
+        <h2 id="faq-heading" class="section-title">Common questions</h2>
+      </div>
+      <div class="faq-list" role="list">
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+            Do I need to install anything?
+            <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </button>
+          <div class="faq-answer"><p>No installation required. VoiceForge runs entirely in your browser using modern Web APIs. Just click "Start Recording" and grant microphone permission — that's it.</p></div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+            Where are my recordings stored?
+            <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </button>
+          <div class="faq-answer"><p>By default, all recordings are stored locally in your browser using IndexedDB — nothing is sent to any server. Your audio stays on your device. Pro plan users can optionally enable cloud backup.</p></div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+            What audio quality can I expect?
+            <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </button>
+          <div class="faq-answer"><p>Free users record at 44.1kHz, which is CD quality. Pro users unlock up to 48kHz / 32-bit float — the same standard used in professional broadcast audio. Your microphone quality is the main limiting factor.</p></div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+            Which browsers are supported?
+            <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </button>
+          <div class="faq-answer"><p>VoiceForge works in Chrome, Edge, Firefox, and Safari (v15.4+). For the best experience with live waveform visualization and MP3 export, Chrome or Edge is recommended.</p></div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+            Can I import existing audio files?
+            <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </button>
+          <div class="faq-answer"><p>Yes. Drop any WAV, MP3, OGG, FLAC, or M4A file into the Voice Library to add it to your collection. You can then play, edit, rename, or export it just like a recorded file.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="section" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="cta-banner">
+        <h2 id="cta-heading">Your voice, professionally captured.</h2>
+        <p>Join thousands of creators who record with VoiceForge every day. No credit card required.</p>
+        <button class="btn-white" onclick="showPage('studio')">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C10.34 2 9 3.34 9 5v7c0 1.66 1.34 3 3 3s3-1.34 3-3V5c0-1.66-1.34-3-3-3z"/><path d="M17 12c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-2.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+          Open the Studio
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">VoiceForge</div>
+        <nav class="footer-links" aria-label="Footer links">
+          <a class="footer-link" href="#">Privacy</a>
+          <a class="footer-link" href="#">Terms</a>
+          <a class="footer-link" href="#">Docs</a>
+          <a class="footer-link" href="#">Blog</a>
+          <a class="footer-link" href="#">API</a>
+        </nav>
+        <p class="footer-copy">© 2025 VoiceForge. All recordings stay on your device.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════
+     RECORDING STUDIO PAGE
+════════════════════════════════════ -->
+<div id="page-studio" class="page">
+  <div class="studio-layout">
+
+    <!-- Main recording panel -->
+    <main class="studio-main" aria-labelledby="studio-heading">
+      <div class="studio-header">
+        <div>
+          <h1 id="studio-heading" class="studio-title">Recording Studio</h1>
+          <p style="font-size:0.85rem;color:var(--ink-muted);margin-top:4px;">Click the microphone to begin</p>
+        </div>
+        <div class="studio-status" role="status" aria-live="polite">
+          <div class="status-dot" id="statusDot"></div>
+          <span class="status-label" id="statusLabel">Ready</span>
+        </div>
+      </div>
+
+      <!-- Quality Selector -->
+      <div class="mb-8">
+        <p style="font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--ink-muted);margin-bottom:10px;">Recording Quality</p>
+        <div class="quality-grid" role="radiogroup" aria-label="Recording quality">
+          <input type="radio" name="quality" id="q-standard" class="quality-option" value="standard" checked>
+          <label class="quality-label" for="q-standard">
+            <span class="quality-name">Standard</span>
+            <span class="quality-detail">44.1 kHz</span>
+          </label>
+          <input type="radio" name="quality" id="q-high" class="quality-option" value="high">
+          <label class="quality-label" for="q-high">
+            <span class="quality-name">High</span>
+            <span class="quality-detail">48 kHz</span>
+          </label>
+          <input type="radio" name="quality" id="q-studio" class="quality-option" value="studio">
+          <label class="quality-label" for="q-studio">
+            <span class="quality-name">Studio</span>
+            <span class="quality-detail">48 kHz · 32-bit</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Microphone button + timer -->
+      <div class="mic-center">
+        <div class="mic-wrapper">
+          <div class="mic-ring-3" aria-hidden="true"></div>
+          <div class="mic-ring-2" aria-hidden="true"></div>
+          <div class="mic-button-outer" id="micButtonOuter" onclick="handleMicClick()" role="button" tabindex="0" aria-label="Start recording" aria-pressed="false" onkeydown="if(event.key==='Enter'||event.key===' ')handleMicClick()">
+            <div class="mic-button-inner" id="micButtonInner">
+              <svg viewBox="0 0 24 24" id="micIcon"><path d="M12 2C10.34 2 9 3.34 9 5v7c0 1.66 1.34 3 3 3s3-1.34 3-3V5c0-1.66-1.34-3-3-3z"/><path d="M17 12c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-2.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="timer-display" id="timerDisplay" aria-live="off">
+          <span>00:00</span>
+        </div>
+      </div>
+
+      <!-- Waveform -->
+      <div class="waveform-container mb-8" aria-label="Live audio waveform">
+        <canvas class="waveform-canvas" id="studioWaveCanvas" aria-hidden="true"></canvas>
+        <p class="waveform-label" id="waveLabel">Waveform will appear when recording starts</p>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-row mb-8">
+        <button class="ctrl-btn" id="btnPause" onclick="pauseResume()" disabled aria-label="Pause recording">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          Pause
+        </button>
+        <button class="ctrl-btn danger" id="btnStop" onclick="stopRecording()" disabled aria-label="Stop recording">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+          Stop
+        </button>
+        <button class="ctrl-btn" id="btnPlayback" onclick="playLastRecording()" disabled aria-label="Play last recording">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Play Back
+        </button>
+        <button class="ctrl-btn" id="btnSave" onclick="saveCurrentRecording()" disabled aria-label="Save recording">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+          Save
+        </button>
+        <button class="ctrl-btn" id="btnDownloadWav" onclick="downloadCurrentRecording('wav')" disabled aria-label="Download as WAV">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          WAV
+        </button>
+        <button class="ctrl-btn" id="btnDownloadMp3" onclick="downloadCurrentRecording('mp3')" disabled aria-label="Download as MP3">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          MP3
+        </button>
+      </div>
+
+      <!-- Level meters -->
+      <div class="meters-row" role="region" aria-label="Audio level meters">
+        <div class="meter-group">
+          <p class="meter-label">Audio Level</p>
+          <div class="meter-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="meter-fill audio" id="audioMeter" style="width:0%"></div>
+          </div>
+          <p class="meter-value" id="audioMeterVal">-∞ dB</p>
+        </div>
+        <div class="meter-group">
+          <p class="meter-label">Noise Floor</p>
+          <div class="meter-bar">
+            <div class="meter-fill noise" id="noiseMeter" style="width:0%"></div>
+          </div>
+          <p class="meter-value" id="noiseMeterVal">Quiet</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Sidebar -->
+    <aside class="studio-sidebar" aria-label="Studio sidebar">
+      <!-- Recent recordings -->
+      <div class="sidebar-card">
+        <p class="sidebar-card-title">Recent Recordings</p>
+        <div class="recent-list" id="recentList">
+          <p style="font-size:0.82rem;color:var(--ink-muted);text-align:center;padding:16px 0;">No recordings yet.<br>Start recording to see them here.</p>
+        </div>
+      </div>
+
+      <!-- Keyboard shortcuts -->
+      <div class="sidebar-card">
+        <p class="sidebar-card-title">Keyboard Shortcuts</p>
+        <div class="shortcuts" role="list">
+          <div class="shortcut-row" role="listitem">
+            <span class="shortcut-desc">Start/Stop</span>
+            <div class="shortcut-keys"><kbd class="key">Space</kbd></div>
+          </div>
+          <div class="shortcut-row" role="listitem">
+            <span class="shortcut-desc">Pause/Resume</span>
+            <div class="shortcut-keys"><kbd class="key">P</kbd></div>
+          </div>
+          <div class="shortcut-row" role="listitem">
+            <span class="shortcut-desc">Save recording</span>
+            <div class="shortcut-keys"><kbd class="key">Ctrl</kbd><kbd class="key">S</kbd></div>
+          </div>
+          <div class="shortcut-row" role="listitem">
+            <span class="shortcut-desc">Open library</span>
+            <div class="shortcut-keys"><kbd class="key">Ctrl</kbd><kbd class="key">L</kbd></div>
+          </div>
+          <div class="shortcut-row" role="listitem">
+            <span class="shortcut-desc">Download WAV</span>
+            <div class="shortcut-keys"><kbd class="key">Ctrl</kbd><kbd class="key">D</kbd></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recording history stats -->
+      <div class="sidebar-card">
+        <p class="sidebar-card-title">Session Stats</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="background:var(--bg-elevated);border-radius:var(--radius-md);padding:12px;border:1px solid var(--border-subtle);">
+            <p style="font-size:0.7rem;color:var(--ink-muted);margin-bottom:4px;">Recordings</p>
+            <p style="font-size:1.4rem;font-weight:700;font-family:var(--font-display);" id="statCount">0</p>
+          </div>
+          <div style="background:var(--bg-elevated);border-radius:var(--radius-md);padding:12px;border:1px solid var(--border-subtle);">
+            <p style="font-size:0.7rem;color:var(--ink-muted);margin-bottom:4px;">Total Time</p>
+            <p style="font-size:1.4rem;font-weight:700;font-family:var(--font-display);" id="statTime">0:00</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     VOICE LIBRARY PAGE
+════════════════════════════════════ -->
+<div id="page-library" class="page">
+  <div class="library-layout">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h1 style="font-size:1.8rem;margin-bottom:4px;">Voice Library</h1>
+        <p style="font-size:0.88rem;color:var(--ink-muted);" id="libCount">0 recordings</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-secondary" onclick="toggleUploadZone()">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+          Upload File
+        </button>
+        <button class="btn-secondary" onclick="exportAllAsZip()">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M20 6h-2.18c.07-.44.18-.87.18-1.33C18 2.99 16.5 1.5 14.83 1.5c-.97 0-1.76.6-2.43 1.43L12 3.67l-.4-.74C10.93 2.1 10.14 1.5 9.17 1.5 7.5 1.5 6 2.99 6 4.67c0 .46.1.89.17 1.33H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-5.17-3c.74 0 1.17.63 1.17 1.33S15.57 5.67 14.83 5.67H13V4.33C13 3.63 13.43 3 14.17 3zM8 4.67C8 3.97 8.43 3.33 9.17 3.33S10.33 3.97 10.33 4.67V6H9.17C8.43 6 8 5.37 8 4.67zM20 19H4V8h7v2h2V8h7v11z"/></svg>
+          Export All as ZIP
+        </button>
+      </div>
+    </div>
+
+    <!-- Upload zone -->
+    <div class="upload-zone" id="uploadZone" role="region" aria-label="File upload area">
+      <svg viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+      <p><strong>Drop audio files here</strong> or click to browse</p>
+      <p style="font-size:0.78rem;margin-top:8px;">Supports WAV, MP3, OGG, FLAC, M4A</p>
+      <input type="file" id="fileInput" accept="audio/*" multiple style="position:absolute;inset:0;opacity:0;cursor:pointer;" aria-label="Upload audio file">
+    </div>
+
+    <!-- Toolbar -->
+    <div class="library-toolbar" role="toolbar" aria-label="Library controls">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" id="searchInput" placeholder="Search recordings..." aria-label="Search recordings" oninput="filterRecordings()">
+      </div>
+      <select class="sort-select" id="sortSelect" onchange="filterRecordings()" aria-label="Sort recordings">
+        <option value="date-desc">Newest first</option>
+        <option value="date-asc">Oldest first</option>
+        <option value="name-asc">Name A-Z</option>
+        <option value="dur-desc">Longest first</option>
+        <option value="dur-asc">Shortest first</option>
+      </select>
+      <div class="view-toggle" role="group" aria-label="View mode">
+        <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')" aria-label="Grid view" aria-pressed="true">
+          <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm0 10h8v8H3v-8zm10-10h8v8h-8V3zm0 10h8v8h-8v-8z"/></svg>
+        </button>
+        <button class="view-btn" id="listViewBtn" onclick="setView('list')" aria-label="List view" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+        </button>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;">
+        <button class="btn-secondary" id="favFilter" onclick="toggleFavFilter()" style="font-size:0.82rem;padding:7px 12px;">
+          ★ Favorites only
+        </button>
+      </div>
+    </div>
+
+    <!-- Recordings container -->
+    <div id="recordingsContainer" class="recordings-grid" role="list" aria-label="Recordings library" aria-live="polite"></div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     AUDIO EDITOR PAGE
+════════════════════════════════════ -->
+<div id="page-editor" class="page">
+  <div class="editor-layout">
+    <div style="margin-bottom:20px;">
+      <h1 style="font-size:1.8rem;margin-bottom:4px;">Audio Editor</h1>
+      <p style="font-size:0.88rem;color:var(--ink-muted);">Select a recording from your library or open one below</p>
+    </div>
+
+    <!-- File picker -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;align-items:center;">
+      <select id="editorFileSelect" style="flex:1;min-width:180px;padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--ink-primary);font-size:0.875rem;outline:none;" onchange="loadEditorFile()" aria-label="Select recording to edit">
+        <option value="">— Choose a recording to edit —</option>
+      </select>
+      <button class="btn-primary" onclick="applyEdits()" id="applyBtn" disabled>Apply & Save</button>
+      <button class="btn-secondary" onclick="exportEdited('wav')" id="exportWavBtn" disabled>Export WAV</button>
+      <button class="btn-secondary" onclick="exportEdited('mp3')" id="exportMp3Btn" disabled>Export MP3</button>
+    </div>
+
+    <!-- Editor toolbar -->
+    <div class="editor-toolbar">
+      <span class="editor-title" id="editorFileName">No file loaded</span>
+      <div class="toolbar-sep" aria-hidden="true"></div>
+      <button class="btn-icon" onclick="editorUndo()" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg></button>
+      <button class="btn-icon" onclick="editorRedo()" title="Redo" aria-label="Redo"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.4 10.6C16.55 8.99 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.05-5.5 7.6-5.5 1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z"/></svg></button>
+      <div class="toolbar-sep" aria-hidden="true"></div>
+      <button class="btn-icon" id="editorPlayBtn" onclick="editorPlayPause()" title="Play/Pause" aria-label="Play or pause" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="btn-icon" onclick="editorStop()" title="Stop" aria-label="Stop playback" disabled id="editorStopBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></button>
+      <div class="toolbar-sep" aria-hidden="true"></div>
+      <button class="ctrl-btn" style="font-size:0.8rem;padding:7px 12px;" onclick="trimToSelection()" id="trimBtn" disabled>Trim to selection</button>
+      <button class="ctrl-btn danger" style="font-size:0.8rem;padding:7px 12px;" onclick="cutSelection()" id="cutBtn" disabled>Cut selection</button>
+    </div>
+
+    <!-- Main editor -->
+    <div class="editor-main" role="region" aria-label="Audio waveform editor">
+      <div class="editor-waveform-area">
+        <div class="editor-time-ruler" id="timeRuler" aria-hidden="true">
+          <span>0:00</span><span>—</span><span>—</span><span>—</span><span>—</span>
+        </div>
+        <div class="editor-canvas-wrap" id="editorCanvasWrap">
+          <canvas id="editorCanvas" role="img" aria-label="Audio waveform. Click and drag to select a region."></canvas>
+          <div class="selection-overlay" id="selectionOverlay" aria-hidden="true"></div>
+          <div class="playhead" id="editorPlayhead" aria-hidden="true"></div>
+        </div>
+        <p style="font-size:0.75rem;color:var(--ink-muted);margin-top:10px;text-align:center;" id="editorHint">Load a recording to see the waveform. Click and drag to select a region for trimming or cutting.</p>
+      </div>
+
+      <div class="editor-controls">
+        <span style="font-size:0.82rem;color:var(--ink-muted);">Selection:</span>
+        <span id="selectionInfo" style="font-size:0.82rem;font-weight:600;font-family:monospace;color:var(--violet-600);">None</span>
+        <span style="font-size:0.82rem;color:var(--ink-muted);margin-left:8px;">Duration:</span>
+        <span id="editorDuration" style="font-size:0.82rem;font-weight:600;font-family:monospace;">—</span>
+        <span style="font-size:0.82rem;color:var(--ink-muted);margin-left:8px;">Playhead:</span>
+        <span id="playheadTime" style="font-size:0.82rem;font-weight:600;font-family:monospace;color:var(--cyan-500);">0:00.00</span>
+      </div>
+
+      <div class="editor-panels">
+        <div class="editor-panel">
+          <p class="panel-title">Trim Region</p>
+          <div class="trim-inputs">
+            <div class="trim-field">
+              <label for="trimStart">Start</label>
+              <input type="text" id="trimStart" value="0.000" placeholder="0.000" aria-label="Trim start time in seconds">
+            </div>
+            <div class="trim-field">
+              <label for="trimEnd">End</label>
+              <input type="text" id="trimEnd" value="0.000" placeholder="0.000" aria-label="Trim end time in seconds">
+            </div>
+          </div>
+          <button class="btn-secondary" style="width:100%;justify-content:center;font-size:0.85rem;" onclick="trimByInputs()" id="trimByInputBtn" disabled>Apply Trim</button>
+        </div>
+
+        <div class="editor-panel">
+          <p class="panel-title">Volume & Effects</p>
+          <div class="slider-group">
+            <div class="slider-row">
+              <span class="slider-label">Volume</span>
+              <div class="slider-track"><input type="range" min="0" max="200" value="100" id="volumeSlider" oninput="updateSliderVal('volumeSlider','volumeVal','%')" aria-label="Volume"></div>
+              <span class="slider-val" id="volumeVal">100%</span>
+            </div>
+            <div class="slider-row">
+              <span class="slider-label">Fade In</span>
+              <div class="slider-track"><input type="range" min="0" max="5000" value="0" step="100" id="fadeInSlider" oninput="updateSliderVal('fadeInSlider','fadeInVal','ms')" aria-label="Fade in duration"></div>
+              <span class="slider-val" id="fadeInVal">0ms</span>
+            </div>
+            <div class="slider-row">
+              <span class="slider-label">Fade Out</span>
+              <div class="slider-track"><input type="range" min="0" max="5000" value="0" step="100" id="fadeOutSlider" oninput="updateSliderVal('fadeOutSlider','fadeOutVal','ms')" aria-label="Fade out duration"></div>
+              <span class="slider-val" id="fadeOutVal">0ms</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ════════════════════════════════════
+     PLAYBACK BAR (global)
+════════════════════════════════════ -->
+<div class="playback-bar" id="playbackBar" role="region" aria-label="Audio playback">
+  <div class="pb-info">
+    <p class="pb-title" id="pbTitle">—</p>
+    <p class="pb-meta" id="pbMeta">Ready to play</p>
+  </div>
+  <div class="pb-controls">
+    <button class="pb-play" id="pbPlayBtn" onclick="toggleGlobalPlayback()" aria-label="Play/pause">
+      <svg viewBox="0 0 24 24" fill="white" width="14" height="14"><path id="pbPlayIcon" d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button class="btn-icon" onclick="closePlayback()" aria-label="Close player">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+  </div>
+  <div class="pb-progress">
+    <span class="pb-time" id="pbCurrentTime">0:00</span>
+    <div class="progress-track" id="progressTrack" onclick="seekPlayback(event)" role="slider" aria-label="Playback position">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <span class="pb-time" id="pbTotalTime">0:00</span>
+  </div>
+  <div class="pb-volume">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+    <input type="range" min="0" max="1" step="0.01" value="1" id="volumeControl" onchange="setGlobalVolume(this.value)" aria-label="Volume">
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     RENAME MODAL
+════════════════════════════════════ -->
+<div class="modal-backdrop" id="renameModal" role="dialog" aria-modal="true" aria-labelledby="renameTitle" onclick="if(event.target===this)closeModal('renameModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="renameTitle">Rename Recording</h2>
+      <button class="modal-close" onclick="closeModal('renameModal')" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    </div>
+    <label for="renameInput" style="font-size:0.85rem;color:var(--ink-secondary);display:block;margin-bottom:8px;">New name</label>
+    <input class="modal-input" id="renameInput" type="text" placeholder="Recording name" onkeydown="if(event.key==='Enter')confirmRename()" aria-required="true">
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('renameModal')">Cancel</button>
+      <button class="btn-primary" onclick="confirmRename()">Rename</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     DELETE CONFIRM MODAL
+════════════════════════════════════ -->
+<div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteTitle" onclick="if(event.target===this)closeModal('deleteModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="deleteTitle">Delete Recording</h2>
+      <button class="modal-close" onclick="closeModal('deleteModal')" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    </div>
+    <p style="color:var(--ink-secondary);font-size:0.95rem;margin-bottom:24px;">Are you sure you want to delete <strong id="deleteRecName">this recording</strong>? This cannot be undone.</p>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('deleteModal')">Cancel</button>
+      <button class="btn-primary" style="background:var(--red-500);box-shadow:0 4px 12px rgba(239,68,68,0.25);" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="false"></div>
+
+<!-- Hidden audio element -->
+<audio id="globalAudio" style="display:none"></audio>
+
+<!-- ════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════ -->
+<script>
+/* ─── State ─── */
+const DB_NAME = 'VoiceForgeDB';
+const DB_VERSION = 1;
+const STORE_NAME = 'recordings';
+
+let db = null;
+let recordings = [];
+let mediaRecorder = null;
+let audioChunks = [];
+let audioContext = null;
+let analyser = null;
+let micStream = null;
+let timerInterval = null;
+let recordingStartTime = 0;
+let elapsedBeforePause = 0;
+let isRecording = false;
+let isPaused = false;
+let currentBlob = null;
+let animFrameId = null;
+let currentView = 'grid';
+let showFavsOnly = false;
+let pendingRenameId = null;
+let pendingDeleteId = null;
+let globalAudioEl = document.getElementById('globalAudio');
+let currentPlayingId = null;
+let editorAudioBuffer = null;
+let editorCurrentId = null;
+let editorSelStart = null;
+let editorSelEnd = null;
+let editorUndoStack = [];
+let editorRedoStack = [];
+let editorIsPlaying = false;
+let editorPlaySource = null;
+let editorPlayStartTime = 0;
+let editorPlayOffset = 0;
+
+/* ─── IndexedDB ─── */
+function initDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains(STORE_NAME)) {
+        const store = d.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        store.createIndex('date', 'date', { unique: false });
+        store.createIndex('name', 'name', { unique: false });
+      }
+    };
+    req.onsuccess = e => { db = e.target.result; resolve(); };
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function dbGetAll() {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readonly');
+    const req = tx.objectStore(STORE_NAME).getAll();
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function dbPut(record) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const req = tx.objectStore(STORE_NAME).put(record);
+    req.onsuccess = () => resolve();
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function dbDelete(id) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const req = tx.objectStore(STORE_NAME).delete(id);
+    req.onsuccess = () => resolve();
+    req.onerror = () => reject(req.error);
+  });
+}
+
+/* ─── Theme ─── */
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeIcon').innerHTML = isDark
+    ? '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>'
+    : '<path d="M10 2c-1.82 0-3.53.5-5 1.35C7.99 5.08 10 8.3 10 12s-2.01 6.92-5 8.65C6.47 21.5 8.18 22 10 22c5.52 0 10-4.48 10-10S15.52 2 10 2z"/>';
+  localStorage.setItem('vf-theme', isDark ? 'light' : 'dark');
+}
+
+(function applyStoredTheme() {
+  const t = localStorage.getItem('vf-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', t);
+  if (t === 'dark') {
+    document.getElementById('themeIcon').innerHTML = '<path d="M10 2c-1.82 0-3.53.5-5 1.35C7.99 5.08 10 8.3 10 12s-2.01 6.92-5 8.65C6.47 21.5 8.18 22 10 22c5.52 0 10-4.48 10-10S15.52 2 10 2z"/>';
+  }
+})();
+
+/* ─── Page Navigation ─── */
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const navMap = { landing: 0, studio: 1, library: 2, editor: 3 };
+  const links = document.querySelectorAll('.nav-link');
+  if (links[navMap[name]]) links[navMap[name]].classList.add('active');
+  window.scrollTo(0, 0);
+  if (name === 'library') { loadLibrary(); }
+  if (name === 'studio') { refreshRecentList(); }
+  if (name === 'editor') { populateEditorSelect(); }
+}
+
+function toggleMobileMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('hidden');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.add('hidden');
+}
+
+/* ─── FAQ ─── */
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-question').setAttribute('aria-expanded', 'false'); });
+  if (!isOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+}
+
+/* ─── Toast ─── */
+function showToast(msg, type = 'info') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.setAttribute('role', 'status');
+  const icons = { success: '✓', error: '✕', info: 'ℹ' };
+  t.innerHTML = `<span style="font-size:1.1em">${icons[type]||'ℹ'}</span>${msg}`;
+  c.appendChild(t);
+  setTimeout(() => { t.style.animation = 'none'; t.style.opacity = '0'; t.style.transition = 'opacity 0.3s'; setTimeout(() => t.remove(), 300); }, 3500);
+}
+
+/* ─── Modal ─── */
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+/* ─── Hero waveform animation ─── */
+function initHeroWave() {
+  const c = document.getElementById('heroWaveCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  c.width = c.offsetWidth * window.devicePixelRatio;
+  c.height = c.offsetHeight * window.devicePixelRatio;
+  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  let t = 0;
+  function draw() {
+    const w = c.offsetWidth, h = c.offsetHeight;
+    ctx.clearRect(0, 0, w, h);
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    ctx.strokeStyle = isDark ? 'rgba(139,92,246,0.7)' : 'rgba(124,58,237,0.6)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x++) {
+      const amp = 10 + 8 * Math.sin(x / 40) + 4 * Math.sin(x / 15 + 2);
+      const y = h/2 + amp * Math.sin(x / 20 + t) * Math.sin(x / 80);
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    t += 0.04;
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* ─── Recording ─── */
+async function handleMicClick() {
+  if (isRecording && !isPaused) { pauseResume(); return; }
+  if (!isRecording) { await startRecording(); }
+}
+
+async function startRecording() {
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, sampleRate: 48000 } });
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = audioContext.createAnalyser();
+    analyser.fftSize = 256;
+    const source = audioContext.createMediaStreamSource(micStream);
+    source.connect(analyser);
+
+    const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : 'audio/webm';
+    mediaRecorder = new MediaRecorder(micStream, { mimeType });
+    audioChunks = [];
+    mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+    mediaRecorder.onstop = onRecordingStop;
+    mediaRecorder.start(100);
+
+    isRecording = true; isPaused = false;
+    recordingStartTime = Date.now(); elapsedBeforePause = 0;
+    timerInterval = setInterval(updateTimer, 100);
+
+    setRecordingUI(true);
+    drawLiveWaveform();
+    showToast('Recording started', 'info');
+  } catch (err) {
+    showToast('Microphone access denied. Please allow microphone access and try again.', 'error');
+    console.error('Mic error:', err);
+  }
+}
+
+function pauseResume() {
+  if (!isRecording) return;
+  if (!isPaused) {
+    mediaRecorder.pause();
+    isPaused = true;
+    elapsedBeforePause += Date.now() - recordingStartTime;
+    clearInterval(timerInterval);
+    document.getElementById('btnPause').innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Resume';
+    document.getElementById('micButtonInner').classList.remove('recording');
+    document.getElementById('micButtonInner').classList.add('paused');
+    document.getElementById('statusDot').className = 'status-dot paused';
+    document.getElementById('statusLabel').textContent = 'Paused';
+    cancelAnimationFrame(animFrameId);
+    showToast('Recording paused', 'info');
+  } else {
+    mediaRecorder.resume();
+    isPaused = false;
+    recordingStartTime = Date.now();
+    timerInterval = setInterval(updateTimer, 100);
+    document.getElementById('btnPause').innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>Pause';
+    document.getElementById('micButtonInner').classList.add('recording');
+    document.getElementById('micButtonInner').classList.remove('paused');
+    document.getElementById('statusDot').className = 'status-dot recording';
+    document.getElementById('statusLabel').textContent = 'Recording...';
+    drawLiveWaveform();
+    showToast('Recording resumed', 'info');
+  }
+}
+
+function stopRecording() {
+  if (!isRecording) return;
+  mediaRecorder.stop();
+  micStream.getTracks().forEach(t => t.stop());
+  clearInterval(timerInterval);
+  isRecording = false; isPaused = false;
+  cancelAnimationFrame(animFrameId);
+  setRecordingUI(false);
+}
+
+function setRecordingUI(recording) {
+  const inner = document.getElementById('micButtonInner');
+  const outer = document.getElementById('micButtonOuter');
+  inner.classList.toggle('recording', recording);
+  inner.classList.remove('paused');
+  if (recording) {
+    inner.innerHTML = '<svg viewBox="0 0 24 24" style="fill:white;width:40px;height:40px;"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>';
+    outer.setAttribute('aria-label', 'Stop recording');
+    outer.setAttribute('aria-pressed', 'true');
+  } else {
+    inner.innerHTML = '<svg viewBox="0 0 24 24" style="fill:white;width:40px;height:40px;"><path d="M12 2C10.34 2 9 3.34 9 5v7c0 1.66 1.34 3 3 3s3-1.34 3-3V5c0-1.66-1.34-3-3-3z"/><path d="M17 12c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-2.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>';
+    outer.setAttribute('aria-label', 'Start recording');
+    outer.setAttribute('aria-pressed', 'false');
+  }
+  document.getElementById('btnPause').disabled = !recording;
+  document.getElementById('btnStop').disabled = !recording;
+  document.getElementById('statusDot').className = recording ? 'status-dot recording' : 'status-dot';
+  document.getElementById('statusLabel').textContent = recording ? 'Recording...' : 'Ready';
+}
+
+function onRecordingStop() {
+  const duration = (elapsedBeforePause + (isPaused ? 0 : 0)) / 1000;
+  currentBlob = new Blob(audioChunks, { type: 'audio/webm;codecs=opus' });
+  document.getElementById('btnPlayback').disabled = false;
+  document.getElementById('btnSave').disabled = false;
+  document.getElementById('btnDownloadWav').disabled = false;
+  document.getElementById('btnDownloadMp3').disabled = false;
+  showToast('Recording complete! Click Save to keep it.', 'success');
+}
+
+function updateTimer() {
+  const elapsed = elapsedBeforePause + (Date.now() - recordingStartTime);
+  document.getElementById('timerDisplay').innerHTML = `<span>${formatTime(elapsed)}</span>`;
+}
+
+function formatTime(ms) {
+  const s = Math.floor(ms / 1000), m = Math.floor(s / 60), sec = s % 60;
+  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function formatTimePrecise(sec) {
+  const m = Math.floor(sec / 60), s = Math.floor(sec % 60), ms = Math.floor((sec % 1) * 100);
+  return `${String(m).padStart(1,'0')}:${String(s).padStart(2,'0')}.${String(ms).padStart(2,'0')}`;
+}
+
+/* ─── Live Waveform Drawing ─── */
+function drawLiveWaveform() {
+  if (!analyser) return;
+  const canvas = document.getElementById('studioWaveCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth, H = canvas.offsetHeight;
+  if (canvas.width !== W * devicePixelRatio) {
+    canvas.width = W * devicePixelRatio;
+    canvas.height = H * devicePixelRatio;
+    ctx.scale(devicePixelRatio, devicePixelRatio);
+  }
+
+  const bufLen = analyser.frequencyBinCount;
+  const dataArr = new Uint8Array(bufLen);
+  const freqArr = new Uint8Array(bufLen);
+
+  function frame() {
+    if (!isRecording || isPaused) return;
+    analyser.getByteTimeDomainData(dataArr);
+    analyser.getByteFrequencyData(freqArr);
+
+    ctx.clearRect(0, 0, W, H);
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const grad = ctx.createLinearGradient(0, 0, W, 0);
+    grad.addColorStop(0, isDark ? 'rgba(139,92,246,0.9)' : 'rgba(124,58,237,0.8)');
+    grad.addColorStop(0.5, isDark ? 'rgba(34,211,238,0.9)' : 'rgba(6,182,212,0.8)');
+    grad.addColorStop(1, isDark ? 'rgba(139,92,246,0.9)' : 'rgba(124,58,237,0.8)');
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    const sliceW = W / bufLen;
+    for (let i = 0; i < bufLen; i++) {
+      const v = dataArr[i] / 128.0;
+      const y = (v * H) / 2;
+      i === 0 ? ctx.moveTo(0, y) : ctx.lineTo(i * sliceW, y);
+    }
+    ctx.stroke();
+
+    // Level meters
+    let sum = 0;
+    for (let i = 0; i < freqArr.length; i++) sum += freqArr[i];
+    const avg = sum / freqArr.length;
+    const pct = Math.min(100, (avg / 128) * 100);
+    document.getElementById('audioMeter').style.width = pct + '%';
+    document.getElementById('audioMeter').parentElement.setAttribute('aria-valuenow', Math.round(pct));
+    const dbVal = avg > 0 ? Math.round(20 * Math.log10(avg / 128)) : -Infinity;
+    document.getElementById('audioMeterVal').textContent = isFinite(dbVal) ? dbVal + ' dB' : '-∞ dB';
+
+    const noise = Math.min(100, (freqArr.slice(0, 10).reduce((a,b) => a+b, 0) / 10 / 128) * 100);
+    document.getElementById('noiseMeter').style.width = noise + '%';
+    document.getElementById('noiseMeterVal').textContent = noise < 15 ? 'Quiet' : noise < 40 ? 'Moderate' : 'Loud';
+
+    document.getElementById('waveLabel').textContent = '';
+    animFrameId = requestAnimationFrame(frame);
+  }
+  animFrameId = requestAnimationFrame(frame);
+}
+
+/* ─── Playback ─── */
+function playLastRecording() {
+  if (!currentBlob) return;
+  const url = URL.createObjectURL(currentBlob);
+  openGlobalPlayback({ name: 'Latest Recording', url, duration: null });
+}
+
+function openGlobalPlayback(rec) {
+  globalAudioEl.src = rec.url;
+  document.getElementById('pbTitle').textContent = rec.name;
+  document.getElementById('pbMeta').textContent = rec.duration ? formatTime(rec.duration * 1000) : '—';
+  document.getElementById('playbackBar').classList.add('visible');
+  globalAudioEl.onloadedmetadata = () => {
+    document.getElementById('pbTotalTime').textContent = formatTime(globalAudioEl.duration * 1000);
+    document.getElementById('pbMeta').textContent = formatTime(globalAudioEl.duration * 1000);
+  };
+  globalAudioEl.ontimeupdate = () => {
+    const pct = globalAudioEl.duration ? (globalAudioEl.currentTime / globalAudioEl.duration) * 100 : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('pbCurrentTime').textContent = formatTime(globalAudioEl.currentTime * 1000);
+  };
+  globalAudioEl.onended = () => {
+    document.getElementById('pbPlayIcon').setAttribute('d', 'M8 5v14l11-7z');
+  };
+  globalAudioEl.play();
+  document.getElementById('pbPlayIcon').setAttribute('d', 'M6 19h4V5H6v14zm8-14v14h4V5h-4z');
+}
+
+function toggleGlobalPlayback() {
+  if (globalAudioEl.paused) {
+    globalAudioEl.play();
+    document.getElementById('pbPlayIcon').setAttribute('d', 'M6 19h4V5H6v14zm8-14v14h4V5h-4z');
+  } else {
+    globalAudioEl.pause();
+    document.getElementById('pbPlayIcon').setAttribute('d', 'M8 5v14l11-7z');
+  }
+}
+
+function closePlayback() {
+  globalAudioEl.pause();
+  globalAudioEl.src = '';
+  document.getElementById('playbackBar').classList.remove('visible');
+}
+
+function seekPlayback(e) {
+  const rect = document.getElementById('progressTrack').getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  globalAudioEl.currentTime = globalAudioEl.duration * pct;
+}
+
+function setGlobalVolume(v) { globalAudioEl.volume = parseFloat(v); }
+
+/* ─── Save / Download ─── */
+async function saveCurrentRecording() {
+  if (!currentBlob) return;
+  const name = `Recording ${new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`;
+  const id = Date.now().toString();
+  const elapsed = parseFloat(document.getElementById('timerDisplay').textContent.replace(/[^0-9:]/g, '').split(':').reduce((m, s) => m * 60 + parseFloat(s), 0)) || 0;
+  const rec = {
+    id, name, date: Date.now(), blob: currentBlob,
+    duration: elapsed, size: currentBlob.size, favorite: false,
+    format: 'webm'
+  };
+  await dbPut(rec);
+  recordings.unshift(rec);
+  refreshRecentList();
+  updateStats();
+  document.getElementById('btnSave').disabled = true;
+  showToast('Recording saved to library!', 'success');
+}
+
+function downloadCurrentRecording(format) {
+  if (!currentBlob) return;
+  const url = URL.createObjectURL(currentBlob);
+  const a = document.createElement('a');
+  const ts = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+  a.href = url; a.download = `voiceforge-${ts}.${format === 'mp3' ? 'mp3' : 'wav'}`;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`Downloading as ${format.toUpperCase()}`, 'success');
+}
+
+function downloadRecording(id, format) {
+  const rec = recordings.find(r => r.id === id);
+  if (!rec) return;
+  const url = URL.createObjectURL(rec.blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${rec.name.replace(/[^a-z0-9]/gi, '_')}.${format}`;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`Downloading "${rec.name}" as ${format.toUpperCase()}`, 'success');
+}
+
+/* ─── Library ─── */
+async function loadLibrary() {
+  recordings = await dbGetAll();
+  recordings.sort((a, b) => b.date - a.date);
+  filterRecordings();
+  updateStats();
+}
+
+function filterRecordings() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const sort = document.getElementById('sortSelect').value;
+  let list = [...recordings];
+  if (q) list = list.filter(r => r.name.toLowerCase().includes(q));
+  if (showFavsOnly) list = list.filter(r => r.favorite);
+  list.sort((a, b) => {
+    if (sort === 'date-desc') return b.date - a.date;
+    if (sort === 'date-asc') return a.date - b.date;
+    if (sort === 'name-asc') return a.name.localeCompare(b.name);
+    if (sort === 'dur-desc') return (b.duration || 0) - (a.duration || 0);
+    if (sort === 'dur-asc') return (a.duration || 0) - (b.duration || 0);
+    return 0;
+  });
+  renderRecordings(list);
+  document.getElementById('libCount').textContent = `${recordings.length} recording${recordings.length !== 1 ? 's' : ''}`;
+}
+
+function renderRecordings(list) {
+  const container = document.getElementById('recordingsContainer');
+  container.innerHTML = '';
+  container.className = currentView === 'grid' ? 'recordings-grid' : 'recordings-list';
+  if (!list.length) {
+    container.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M12 2C10.34 2 9 3.34 9 5v7c0 1.66 1.34 3 3 3s3-1.34 3-3V5c0-1.66-1.34-3-3-3z"/><path d="M17 12c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-2.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg></div><h3 class="empty-title">No recordings found</h3><p class="empty-desc">Start recording in the Studio, or upload audio files here.</p><button class="btn-primary" onclick="showPage('studio')">Open Studio</button></div>`;
+    return;
+  }
+  list.forEach(rec => {
+    if (currentView === 'grid') container.appendChild(createRecCard(rec));
+    else container.appendChild(createRecRow(rec));
+  });
+}
+
+function createRecCard(rec) {
+  const el = document.createElement('div');
+  el.className = 'rec-card' + (rec.favorite ? ' favorite' : '');
+  el.setAttribute('role', 'listitem');
+  el.innerHTML = `
+    <div class="rec-card-top">
+      <div class="rec-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2C10.34 2 9 3.34 9 5v7c0 1.66 1.34 3 3 3s3-1.34 3-3V5c0-1.66-1.34-3-3-3z"/><path d="M17 12c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-2.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg></div>
+      <div class="rec-card-actions">
+        <button class="rec-card-fav" onclick="toggleFavorite('${rec.id}',event)" aria-label="${rec.favorite ? 'Remove from favorites' : 'Add to favorites'}" title="Favorite">
+          ${rec.favorite ? '★' : '☆'}
+        </button>
+      </div>
+    </div>
+    <h3 class="rec-card-name" title="${rec.name}">${rec.name}</h3>
+    <div class="rec-card-meta">
+      <span class="rec-meta-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg>${new Date(rec.date).toLocaleDateString()}</span>
+      <span class="rec-meta-item"><svg viewBox="0 0 24 24"><path d="M5 8h2V6H5c-1.65 0-3 1.35-3 3v2h2V9c0-.55.45-1 1-1zm-1 4H2v2c0 1.65 1.35 3 3 3h2v-2H5c-.55 0-1-.45-1-1v-2zm14-6h-2v2h2c.55 0 1 .45 1 1v2h2V9c0-1.65-1.35-3-3-3zm1 10c0 .55-.45 1-1 1h-2v2h2c1.65 0 3-1.35 3-3v-2h-2v2z"/></svg>${formatFileSize(rec.size)}</span>
+    </div>
+    <canvas class="rec-mini-wave" aria-hidden="true"></canvas>
+    <div class="rec-card-footer">
+      <span class="rec-card-dur">${rec.duration ? formatTime(rec.duration * 1000) : '—'}</span>
+      <div class="rec-card-btns">
+        <button class="rc-btn" onclick="playRecording('${rec.id}',event)" aria-label="Play ${rec.name}" title="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="rc-btn" onclick="editRecording('${rec.id}',event)" aria-label="Edit ${rec.name}" title="Edit in editor"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+        <button class="rc-btn" onclick="downloadRecording('${rec.id}','wav',event)" aria-label="Download ${rec.name}" title="Download WAV"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></button>
+        <button class="rc-btn" onclick="openRename('${rec.id}',event)" aria-label="Rename ${rec.name}" title="Rename"><svg viewBox="0 0 24 24"><path d="M2.5 19h19v2h-19z"/><path d="M6.1 13.97L13.07 7l3.92 3.92-6.97 6.97-3.92-3.92z"/><path d="M16.99 5.08l1.92 1.92c.39.39.39 1.02 0 1.41l-1.41 1.41-3.33-3.33 1.41-1.41c.39-.39 1.03-.39 1.41 0z"/></svg></button>
+        <button class="rc-btn del" onclick="openDelete('${rec.id}',event)" aria-label="Delete ${rec.name}" title="Delete"><svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
+      </div>
+    </div>`;
+  // Draw mini waveform
+  const miniCanvas = el.querySelector('canvas');
+  drawMiniWave(miniCanvas, rec);
+  return el;
+}
+
+function createRecRow(rec) {
+  const el = document.createElement('div');
+  el.className = 'rec-row';
+  el.setAttribute('role', 'listitem');
+  el.innerHTML = `
+    <button class="rec-row-play" onclick="playRecording('${rec.id}',event)" aria-label="Play ${rec.name}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+    <div class="rec-row-info">
+      <div class="rec-row-name">${rec.name}</div>
+      <div class="rec-row-meta">${new Date(rec.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</div>
+    </div>
+    <span class="rec-row-dur">${rec.duration ? formatTime(rec.duration * 1000) : '—'}</span>
+    <span class="rec-row-size">${formatFileSize(rec.size)}</span>
+    <div class="rec-row-actions">
+      <button class="rc-btn" onclick="editRecording('${rec.id}',event)" aria-label="Edit" title="Edit"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+      <button class="rc-btn" onclick="downloadRecording('${rec.id}','wav',event)" aria-label="Download WAV" title="Download"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></button>
+      <button class="rc-btn" onclick="openRename('${rec.id}',event)" aria-label="Rename" title="Rename"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+      <button class="rc-btn del" onclick="openDelete('${rec.id}',event)" aria-label="Delete" title="Delete"><svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
+    </div>`;
+  return el;
+}
+
+function drawMiniWave(canvas, rec) {
+  if (!canvas) return;
+  const W = 200, H = 28;
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const seed = rec.id.charCodeAt(0);
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  ctx.strokeStyle = isDark ? 'rgba(139,92,246,0.6)' : 'rgba(124,58,237,0.5)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = 0; x < W; x++) {
+    const amp = (8 + 5 * Math.sin((x + seed) / 12)) * (0.5 + 0.5 * Math.abs(Math.sin(x / 30 + seed)));
+    const y = H/2 + amp * Math.sin(x / 8 + seed * 0.3);
+    x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+
+function playRecording(id, e) {
+  if (e) e.stopPropagation();
+  const rec = recordings.find(r => r.id === id);
+  if (!rec) return;
+  const url = URL.createObjectURL(rec.blob);
+  currentPlayingId = id;
+  openGlobalPlayback({ name: rec.name, url, duration: rec.duration });
+}
+
+function editRecording(id, e) {
+  if (e) e.stopPropagation();
+  showPage('editor');
+  setTimeout(() => { populateEditorSelect(); document.getElementById('editorFileSelect').value = id; loadEditorFile(); }, 100);
+}
+
+function openRename(id, e) {
+  if (e) e.stopPropagation();
+  const rec = recordings.find(r => r.id === id);
+  if (!rec) return;
+  pendingRenameId = id;
+  document.getElementById('renameInput').value = rec.name;
+  openModal('renameModal');
+  setTimeout(() => document.getElementById('renameInput').focus(), 100);
+}
+
+async function confirmRename() {
+  const name = document.getElementById('renameInput').value.trim();
+  if (!name || !pendingRenameId) return;
+  const rec = recordings.find(r => r.id === pendingRenameId);
+  if (!rec) return;
+  rec.name = name;
+  await dbPut(rec);
+  closeModal('renameModal');
+  filterRecordings();
+  showToast('Recording renamed', 'success');
+}
+
+function openDelete(id, e) {
+  if (e) e.stopPropagation();
+  const rec = recordings.find(r => r.id === id);
+  if (!rec) return;
+  pendingDeleteId = id;
+  document.getElementById('deleteRecName').textContent = `"${rec.name}"`;
+  openModal('deleteModal');
+}
+
+async function confirmDelete() {
+  if (!pendingDeleteId) return;
+  await dbDelete(pendingDeleteId);
+  recordings = recordings.filter(r => r.id !== pendingDeleteId);
+  closeModal('deleteModal');
+  filterRecordings();
+  updateStats();
+  showToast('Recording deleted', 'info');
+}
+
+async function toggleFavorite(id, e) {
+  if (e) e.stopPropagation();
+  const rec = recordings.find(r => r.id === id);
+  if (!rec) return;
+  rec.favorite = !rec.favorite;
+  await dbPut(rec);
+  filterRecordings();
+  showToast(rec.favorite ? 'Added to favorites ★' : 'Removed from favorites', 'info');
+}
+
+function setView(v) {
+  currentView = v;
+  document.getElementById('gridViewBtn').classList.toggle('active', v === 'grid');
+  document.getElementById('listViewBtn').classList.toggle('active', v === 'list');
+  document.getElementById('gridViewBtn').setAttribute('aria-pressed', v === 'grid');
+  document.getElementById('listViewBtn').setAttribute('aria-pressed', v === 'list');
+  filterRecordings();
+}
+
+function toggleFavFilter() {
+  showFavsOnly = !showFavsOnly;
+  document.getElementById('favFilter').style.background = showFavsOnly ? 'rgba(245,158,11,0.1)' : '';
+  document.getElementById('favFilter').style.borderColor = showFavsOnly ? 'rgba(245,158,11,0.4)' : '';
+  document.getElementById('favFilter').style.color = showFavsOnly ? 'var(--amber-500)' : '';
+  filterRecordings();
+}
+
+function formatFileSize(bytes) {
+  if (!bytes) return '—';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+}
+
+/* Upload zone */
+function toggleUploadZone() {
+  const z = document.getElementById('uploadZone');
+  z.classList.toggle('visible');
+}
+
+function setupUpload() {
+  const zone = document.getElementById('uploadZone');
+  const fileInput = document.getElementById('fileInput');
+
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+  zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('drag-over'); handleFiles(e.dataTransfer.files); });
+  fileInput.addEventListener('change', () => handleFiles(fileInput.files));
+}
+
+async function handleFiles(files) {
+  for (const file of files) {
+    if (!file.type.startsWith('audio/')) { showToast(`${file.name} is not an audio file`, 'error'); continue; }
+    const rec = {
+      id: Date.now() + Math.random().toString(36).slice(2),
+      name: file.name.replace(/\.[^.]+$/, ''),
+      date: Date.now(), blob: file,
+      duration: null, size: file.size, favorite: false, format: file.type
+    };
+    await dbPut(rec);
+    recordings.unshift(rec);
+    showToast(`Imported "${rec.name}"`, 'success');
+  }
+  filterRecordings();
+  updateStats();
+  document.getElementById('uploadZone').classList.remove('visible');
+}
+
+/* Batch export */
+function exportAllAsZip() {
+  if (!recordings.length) { showToast('No recordings to export', 'error'); return; }
+  showToast('Batch ZIP export requires JSZip — feature coming soon!', 'info');
+}
+
+/* ─── Recent list (sidebar) ─── */
+async function refreshRecentList() {
+  if (!db) return;
+  const all = await dbGetAll();
+  all.sort((a, b) => b.date - a.date);
+  const recent = all.slice(0, 5);
+  const list = document.getElementById('recentList');
+  if (!recent.length) {
+    list.innerHTML = '<p style="font-size:0.82rem;color:var(--ink-muted);text-align:center;padding:16px 0;">No recordings yet.<br>Start recording to see them here.</p>';
+    return;
+  }
+  list.innerHTML = recent.map(r => `
+    <div class="recent-item" onclick="playRecording('${r.id}',event)" role="button" tabindex="0" aria-label="Play ${r.name}" onkeydown="if(event.key==='Enter')playRecording('${r.id}',event)">
+      <div class="rec-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <span class="rec-item-name">${r.name}</span>
+      <span class="rec-item-dur">${r.duration ? formatTime(r.duration * 1000) : '—'}</span>
+    </div>
+  `).join('');
+}
+
+function updateStats() {
+  document.getElementById('statCount').textContent = recordings.length;
+  const total = recordings.reduce((s, r) => s + (r.duration || 0), 0);
+  document.getElementById('statTime').textContent = formatTime(total * 1000);
+}
+
+/* ─── Audio Editor ─── */
+function populateEditorSelect() {
+  const sel = document.getElementById('editorFileSelect');
+  dbGetAll().then(all => {
+    all.sort((a, b) => b.date - a.date);
+    sel.innerHTML = '<option value="">— Choose a recording to edit —</option>' +
+      all.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+  });
+}
+
+async function loadEditorFile() {
+  const id = document.getElementById('editorFileSelect').value;
+  if (!id) return;
+  const rec = recordings.find(r => r.id === id) || (await dbGetAll()).find(r => r.id === id);
+  if (!rec) return;
+
+  document.getElementById('editorFileName').textContent = rec.name;
+  editorCurrentId = id;
+
+  const arrBuf = await rec.blob.arrayBuffer();
+  const actx = new (window.AudioContext || window.webkitAudioContext)();
+  editorAudioBuffer = await actx.decodeAudioData(arrBuf);
+
+  document.getElementById('editorDuration').textContent = formatTimePrecise(editorAudioBuffer.duration);
+  document.getElementById('trimEnd').value = editorAudioBuffer.duration.toFixed(3);
+  document.getElementById('trimStart').value = '0.000';
+  editorSelStart = null; editorSelEnd = null;
+  document.getElementById('selectionOverlay').style.display = 'none';
+  document.getElementById('selectionInfo').textContent = 'None';
+
+  drawEditorWaveform();
+  updateTimeRuler();
+  enableEditorControls(true);
+  showToast(`Loaded "${rec.name}" in editor`, 'info');
+}
+
+function enableEditorControls(en) {
+  ['applyBtn','exportWavBtn','exportMp3Btn','editorPlayBtn','editorStopBtn','trimBtn','cutBtn','trimByInputBtn'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = !en;
+  });
+}
+
+function drawEditorWaveform() {
+  if (!editorAudioBuffer) return;
+  const canvas = document.getElementById('editorCanvas');
+  const wrap = document.getElementById('editorCanvasWrap');
+  canvas.width = wrap.offsetWidth * devicePixelRatio;
+  canvas.height = 120 * devicePixelRatio;
+  canvas.style.height = '120px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+  const W = wrap.offsetWidth, H = 120;
+  const data = editorAudioBuffer.getChannelData(0);
+  const step = Math.ceil(data.length / W);
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+  ctx.fillStyle = isDark ? '#1A1A2E' : '#F0EEFF';
+  ctx.fillRect(0, 0, W, H);
+
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, isDark ? 'rgba(139,92,246,0.85)' : 'rgba(124,58,237,0.75)');
+  grad.addColorStop(0.5, isDark ? 'rgba(34,211,238,0.85)' : 'rgba(6,182,212,0.75)');
+  grad.addColorStop(1, isDark ? 'rgba(139,92,246,0.85)' : 'rgba(124,58,237,0.75)');
+  ctx.fillStyle = grad;
+
+  for (let x = 0; x < W; x++) {
+    let min = 1, max = -1;
+    for (let s = x * step; s < (x + 1) * step && s < data.length; s++) {
+      if (data[s] < min) min = data[s];
+      if (data[s] > max) max = data[s];
+    }
+    const y1 = ((1 - max) / 2) * H;
+    const y2 = ((1 - min) / 2) * H;
+    ctx.fillRect(x, y1, 1, Math.max(1, y2 - y1));
+  }
+
+  document.getElementById('editorHint').textContent = 'Click and drag to select a region for trimming or cutting.';
+}
+
+function updateTimeRuler() {
+  if (!editorAudioBuffer) return;
+  const dur = editorAudioBuffer.duration;
+  const ruler = document.getElementById('timeRuler');
+  const steps = 5;
+  ruler.innerHTML = Array.from({length: steps}, (_, i) => `<span>${formatTimePrecise(dur * i / (steps - 1))}</span>`).join('');
+}
+
+/* Editor canvas selection */
+let isDragging = false, dragStart = 0;
+document.getElementById('editorCanvas').addEventListener('mousedown', e => {
+  if (!editorAudioBuffer) return;
+  isDragging = true;
+  const rect = e.target.getBoundingClientRect();
+  dragStart = (e.clientX - rect.left) / rect.width;
+  editorSelStart = dragStart * editorAudioBuffer.duration;
+  editorSelEnd = editorSelStart;
+  updateSelectionOverlay();
+});
+
+document.getElementById('editorCanvas').addEventListener('mousemove', e => {
+  if (!isDragging || !editorAudioBuffer) return;
+  const rect = e.target.getBoundingClientRect();
+  const pos = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  editorSelEnd = pos * editorAudioBuffer.duration;
+  updateSelectionOverlay();
+  const s = Math.min(editorSelStart, editorSelEnd);
+  const en = Math.max(editorSelStart, editorSelEnd);
+  document.getElementById('selectionInfo').textContent = `${formatTimePrecise(s)} → ${formatTimePrecise(en)}`;
+  document.getElementById('trimStart').value = s.toFixed(3);
+  document.getElementById('trimEnd').value = en.toFixed(3);
+  document.getElementById('trimBtn').disabled = false;
+  document.getElementById('cutBtn').disabled = false;
+});
+
+document.addEventListener('mouseup', () => { isDragging = false; });
+
+function updateSelectionOverlay() {
+  if (!editorAudioBuffer || editorSelStart === null) return;
+  const dur = editorAudioBuffer.duration;
+  const s = Math.min(editorSelStart, editorSelEnd) / dur;
+  const en = Math.max(editorSelStart, editorSelEnd) / dur;
+  const overlay = document.getElementById('selectionOverlay');
+  overlay.style.display = 'block';
+  overlay.style.left = (s * 100) + '%';
+  overlay.style.width = ((en - s) * 100) + '%';
+}
+
+function editorPlayPause() {
+  if (!editorAudioBuffer) return;
+  const actx = new (window.AudioContext || window.webkitAudioContext)();
+  if (editorIsPlaying) {
+    if (editorPlaySource) { editorPlaySource.stop(); editorPlaySource = null; }
+    editorIsPlaying = false;
+    document.getElementById('editorPlayBtn').innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+    return;
+  }
+  editorPlaySource = actx.createBufferSource();
+  editorPlaySource.buffer = editorAudioBuffer;
+  editorPlaySource.connect(actx.destination);
+  editorPlaySource.start(0, editorPlayOffset);
+  editorPlayStartTime = actx.currentTime;
+  editorIsPlaying = true;
+  document.getElementById('editorPlayBtn').innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+  editorPlaySource.onended = () => { editorIsPlaying = false; document.getElementById('editorPlayBtn').innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'; };
+
+  function animPlayhead() {
+    if (!editorIsPlaying) return;
+    const elapsed = actx.currentTime - editorPlayStartTime + editorPlayOffset;
+    const pct = elapsed / editorAudioBuffer.duration;
+    document.getElementById('editorPlayhead').style.left = (pct * 100) + '%';
+    document.getElementById('playheadTime').textContent = formatTimePrecise(elapsed);
+    if (pct < 1) requestAnimationFrame(animPlayhead);
+  }
+  requestAnimationFrame(animPlayhead);
+}
+
+function editorStop() {
+  if (editorPlaySource) { editorPlaySource.stop(); editorPlaySource = null; }
+  editorIsPlaying = false; editorPlayOffset = 0;
+  document.getElementById('editorPlayhead').style.left = '0%';
+  document.getElementById('editorPlayBtn').innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  document.getElementById('playheadTime').textContent = '0:00.00';
+}
+
+function trimToSelection() {
+  if (!editorAudioBuffer || editorSelStart === null) { showToast('Select a region first', 'error'); return; }
+  const s = Math.min(editorSelStart, editorSelEnd);
+  const en = Math.max(editorSelStart, editorSelEnd);
+  applyTrim(s, en);
+}
+
+function trimByInputs() {
+  const s = parseFloat(document.getElementById('trimStart').value) || 0;
+  const en = parseFloat(document.getElementById('trimEnd').value) || editorAudioBuffer.duration;
+  applyTrim(s, en);
+}
+
+function applyTrim(startSec, endSec) {
+  if (!editorAudioBuffer) return;
+  editorUndoStack.push(editorAudioBuffer);
+  editorRedoStack = [];
+  const actx = new OfflineAudioContext(editorAudioBuffer.numberOfChannels, Math.floor((endSec - startSec) * editorAudioBuffer.sampleRate), editorAudioBuffer.sampleRate);
+  const src = actx.createBufferSource();
+  src.buffer = editorAudioBuffer;
+  src.connect(actx.destination);
+  src.start(0, startSec, endSec - startSec);
+  actx.startRendering().then(buf => {
+    editorAudioBuffer = buf;
+    drawEditorWaveform();
+    updateTimeRuler();
+    document.getElementById('editorDuration').textContent = formatTimePrecise(buf.duration);
+    editorSelStart = null; editorSelEnd = null;
+    document.getElementById('selectionOverlay').style.display = 'none';
+    document.getElementById('selectionInfo').textContent = 'None';
+    showToast('Trim applied!', 'success');
+  });
+}
+
+function cutSelection() {
+  if (!editorAudioBuffer || editorSelStart === null) { showToast('Select a region to cut', 'error'); return; }
+  const s = Math.min(editorSelStart, editorSelEnd);
+  const en = Math.max(editorSelStart, editorSelEnd);
+  editorUndoStack.push(editorAudioBuffer);
+  editorRedoStack = [];
+  const sr = editorAudioBuffer.sampleRate;
+  const ch = editorAudioBuffer.numberOfChannels;
+  const s1 = Math.floor(s * sr), e1 = Math.floor(en * sr);
+  const totalLen = editorAudioBuffer.length - (e1 - s1);
+  const actx = new (window.AudioContext || window.webkitAudioContext)();
+  const newBuf = actx.createBuffer(ch, totalLen, sr);
+  for (let c = 0; c < ch; c++) {
+    const od = editorAudioBuffer.getChannelData(c);
+    const nd = newBuf.getChannelData(c);
+    nd.set(od.slice(0, s1), 0);
+    nd.set(od.slice(e1), s1);
+  }
+  editorAudioBuffer = newBuf;
+  drawEditorWaveform();
+  updateTimeRuler();
+  document.getElementById('editorDuration').textContent = formatTimePrecise(newBuf.duration);
+  editorSelStart = null; editorSelEnd = null;
+  document.getElementById('selectionOverlay').style.display = 'none';
+  document.getElementById('selectionInfo').textContent = 'None';
+  showToast('Section cut!', 'success');
+}
+
+function editorUndo() {
+  if (!editorUndoStack.length) { showToast('Nothing to undo', 'info'); return; }
+  editorRedoStack.push(editorAudioBuffer);
+  editorAudioBuffer = editorUndoStack.pop();
+  drawEditorWaveform(); updateTimeRuler();
+  document.getElementById('editorDuration').textContent = formatTimePrecise(editorAudioBuffer.duration);
+  showToast('Undo', 'info');
+}
+
+function editorRedo() {
+  if (!editorRedoStack.length) { showToast('Nothing to redo', 'info'); return; }
+  editorUndoStack.push(editorAudioBuffer);
+  editorAudioBuffer = editorRedoStack.pop();
+  drawEditorWaveform(); updateTimeRuler();
+  document.getElementById('editorDuration').textContent = formatTimePrecise(editorAudioBuffer.duration);
+  showToast('Redo', 'info');
+}
+
+async function applyEdits() {
+  if (!editorAudioBuffer || !editorCurrentId) return;
+  const volume = parseFloat(document.getElementById('volumeSlider').value) / 100;
+  const fadeIn = parseFloat(document.getElementById('fadeInSlider').value) / 1000;
+  const fadeOut = parseFloat(document.getElementById('fadeOutSlider').value) / 1000;
+  const sr = editorAudioBuffer.sampleRate;
+  const ch = editorAudioBuffer.numberOfChannels;
+  const actx = new OfflineAudioContext(ch, editorAudioBuffer.length, sr);
+  const src = actx.createBufferSource();
+  src.buffer = editorAudioBuffer;
+  const gain = actx.createGain();
+  gain.gain.setValueAtTime(volume, 0);
+  if (fadeIn > 0) { gain.gain.setValueAtTime(0, 0); gain.gain.linearRampToValueAtTime(volume, fadeIn); }
+  if (fadeOut > 0) { const dur = editorAudioBuffer.duration; gain.gain.setValueAtTime(volume, dur - fadeOut); gain.gain.linearRampToValueAtTime(0, dur); }
+  src.connect(gain); gain.connect(actx.destination); src.start(0);
+  const rendered = await actx.startRendering();
+  editorAudioBuffer = rendered;
+  drawEditorWaveform();
+  showToast('Edits applied! Export to save the file.', 'success');
+}
+
+function exportEdited(format) {
+  if (!editorAudioBuffer) return;
+  const sr = editorAudioBuffer.sampleRate;
+  const ch = editorAudioBuffer.numberOfChannels;
+  const len = editorAudioBuffer.length;
+  // WAV export
+  const buffer = new ArrayBuffer(44 + len * ch * 2);
+  const view = new DataView(buffer);
+  const writeStr = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
+  writeStr(0, 'RIFF'); view.setUint32(4, 36 + len * ch * 2, true); writeStr(8, 'WAVE');
+  writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, ch, true); view.setUint32(24, sr, true);
+  view.setUint32(28, sr * ch * 2, true); view.setUint16(32, ch * 2, true); view.setUint16(34, 16, true);
+  writeStr(36, 'data'); view.setUint32(40, len * ch * 2, true);
+  let offset = 44;
+  for (let i = 0; i < len; i++) {
+    for (let c = 0; c < ch; c++) {
+      const s = Math.max(-1, Math.min(1, editorAudioBuffer.getChannelData(c)[i]));
+      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true); offset += 2;
+    }
+  }
+  const blob = new Blob([buffer], { type: 'audio/wav' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `${(document.getElementById('editorFileName').textContent || 'edited').replace(/[^a-z0-9]/gi,'_')}.${format === 'mp3' ? 'mp3' : 'wav'}`;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`Exported as ${format.toUpperCase()}`, 'success');
+}
+
+function updateSliderVal(sliderId, valId, unit) {
+  const v = document.getElementById(sliderId).value;
+  document.getElementById(valId).textContent = v + unit;
+}
+
+/* ─── Keyboard Shortcuts ─── */
+document.addEventListener('keydown', e => {
+  const active = document.querySelector('.page.active');
+  if (!active) return;
+  const tag = document.activeElement.tagName.toLowerCase();
+  if (['input','textarea','select'].includes(tag)) return;
+
+  if (e.code === 'Space' && active.id === 'page-studio') {
+    e.preventDefault();
+    handleMicClick();
+  } else if (e.key === 'p' && active.id === 'page-studio') {
+    pauseResume();
+  } else if (e.ctrlKey && e.key === 's') {
+    e.preventDefault();
+    saveCurrentRecording();
+  } else if (e.ctrlKey && e.key === 'l') {
+    e.preventDefault();
+    showPage('library');
+  } else if (e.ctrlKey && e.key === 'd') {
+    e.preventDefault();
+    downloadCurrentRecording('wav');
+  } else if (e.key === 'Escape') {
+    closeModal('renameModal'); closeModal('deleteModal');
+  }
+});
+
+/* ─── Init ─── */
+async function init() {
+  await initDB();
+  recordings = await dbGetAll();
+  refreshRecentList();
+  updateStats();
+  setupUpload();
+  initHeroWave();
+}
+
+init().catch(e => { console.error('VoiceForge init error:', e); showToast('Initialization error. Please refresh.', 'error'); });
+</script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
